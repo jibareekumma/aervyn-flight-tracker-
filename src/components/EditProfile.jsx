@@ -101,7 +101,7 @@ const EditProfile = function ({ onClose, pfp, name, handleSave }) {
 
                     />
                 </div>
-                <h4>Edit Profile</h4>
+                <h4>Edit Profile Account</h4>
                 <div className="icon-container"
                     onClick = {handleClose}
                 >
