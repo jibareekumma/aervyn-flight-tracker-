@@ -1,99 +1,104 @@
-nav {
-  position: sticky;
-  bottom: 0;
-  border: none;
-  background-color: rgb(44, 66, 76);
-  width: 100%;
-  margin-top: 2rem;
+nav:not([class]) {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  padding-right: 1rem;
-  padding-left: 1rem;
-  height: 6rem;
-  align-items: center;
-  border-radius: 15px;
+  justify-content: space-around;
+  padding: 0.5rem;
+  border-radius: 28px;
+  background: rgba(14, 16, 51, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(14, 16, 51, 0.28);
+  z-index: 30;
 }
-nav .nav-container {
-  width: 8rem;
-  height: 5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: center;
-}
-nav .nav-container:hover {
-  border-radius: 15px;
-  border: none;
-  background-color: rgb(141, 154, 160);
-  cursor: pointer;
-}
-nav .nav-container img {
-  filter: brightness(0) invert(1) saturate(0.1) brightness(0.85);
-  height: 30px;
-  width: 30px;
-}
-nav .nav-container p {
-  letter-spacing: 0.5px;
-  color: rgb(209, 209, 216);
-}
-
-.desktop-nav {
-  display: none;
-}
-
 @media (min-width: 768px) {
-  nav {
+  nav:not([class]) {
     display: none;
   }
+}
+nav:not([class]) .nav-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0.5rem 0;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+nav:not([class]) .nav-container img {
+  width: 1.35rem;
+  height: 1.35rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(70%) sepia(24%) saturate(515%) hue-rotate(197deg) brightness(100%) contrast(106%);
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+nav:not([class]) .nav-container p {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+nav:not([class]) .nav-container:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+nav:not([class]) .nav-container:hover img {
+  filter: brightness(0) saturate(100%) invert(87%) sepia(85%) saturate(528%) hue-rotate(19deg) brightness(99%) contrast(92%);
+  transform: translateY(-2px);
+}
+nav:not([class]) .nav-container:hover p {
+  color: #C7F23B;
+}
+
+.desktop-nav-dsk {
+  display: none;
+}
+@media (min-width: 768px) {
   .desktop-nav-dsk {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    padding: 1.5rem 1rem;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 3rem;
-    height: auto;
-  }
-  .desktop-nav-dsk .dsk-info-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    width: 22%;
-    height: 8rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    background: #FFFFFF;
+    border: 1px solid #DDE0F3;
+    border-radius: 28px;
+    box-shadow: 0 1px 2px rgba(22, 26, 74, 0.06), 0 2px 8px rgba(22, 26, 74, 0.05);
   }
-  .desktop-nav-dsk .dsk-info-container .icon {
-    width: 5rem;
-    height: 5rem;
-    background-color: rgb(141, 154, 160);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
+}
+@media (min-width: 1100px) {
+  .desktop-nav-dsk {
+    grid-template-columns: repeat(4, 1fr);
   }
-  .desktop-nav-dsk .dsk-info-container .icon img {
-    width: 25px;
-    height: 20px;
-    filter: brightness(0) invert(1) saturate(0.1) brightness(0.85);
-  }
-  .desktop-nav-dsk .dsk-info-container .texts {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .desktop-nav-dsk .dsk-info-container .texts h6 {
-    letter-spacing: 0.5px;
-    font-weight: 600;
-    color: white;
-    font-size: 1.1rem;
-  }
-  .desktop-nav-dsk .dsk-info-container .texts p {
-    color: rgb(209, 209, 216);
-    letter-spacing: 0.5px;
-    font-size: 1rem;
-  }
-}/*# sourceMappingURL=FooterNavigation.css.map */
+}
+.desktop-nav-dsk .dsk-info-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.desktop-nav-dsk .icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background: #E9EBFF;
+}
+.desktop-nav-dsk .icon img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(29%) sepia(68%) saturate(1120%) hue-rotate(200deg) brightness(90%) contrast(100%);
+}
+.desktop-nav-dsk .texts h6 {
+  font-size: 1rem;
+}
+.desktop-nav-dsk .texts p {
+  font-size: 0.875rem;
+  color: #4E5380;
+}
+
+/*# sourceMappingURL=FooterNavigation.css.map */

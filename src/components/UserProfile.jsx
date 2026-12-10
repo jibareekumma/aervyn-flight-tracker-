@@ -28,8 +28,12 @@ const UserProfile = function () {
 
     const handleLogOut = async () => {
 
-        await supabase.auth.signOut();
-        navigate('/login')
+        if (!supabase) {
+            navigate('/login');
+            return;
+        }
+        const { error } = await supabase.auth.signOut();
+        if (!error) navigate('/login');
     }
 
     return <>

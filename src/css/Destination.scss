@@ -1,214 +1,142 @@
-
-
-
-$secondary-text: rgb(209, 209, 216);
-$bg-color1: rgba(10, 13, 20);
-$btn-color: rgb(210, 221, 230);
-$transix: 0.5s ease-in-out;
-$filter-white: brightness(0) invert(1) 
-                saturate(0.1) 
-                brightness(0.85);
-$btn-outline: 1px solid rgba(255, 255, 255, 0.3);
-$bg-color2: rgba(10, 13, 20, 0.55);
-$bg-color3: rgba(15, 38, 46);
-$bg-color4: rgba(44, 66, 76);
-$bg-color5: rgb(141, 154, 160);
-$input-box: rgba(255,255,255,0.06);
-$bg-color-dsk: rgba(18, 31, 39);
-
-
-$font-xs:   clamp(1rem, 1.2vw, 1.2rem);
-$font-sm:   clamp(1.2rem, 1.4vw, 1.4rem);
-$font-md:   clamp(1.3rem, 1.5vw, 1.5rem);
-$font-lg:   clamp(1.5rem, 1.8vw, 1.8rem);
-$font-xl:   clamp(2rem, 2.5vw, 2.5rem);
-
+@use "variables" as *;
+@use "mixins" as *;
 
 .destination-section {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: slideUp 0.6s ease-out 0.4s forwards;
+    margin-top: $sp-10;
 
     .texts {
         display: flex;
-        flex-direction: row;
+        align-items: baseline;
         justify-content: space-between;
-        width: 100%;
+        margin-bottom: $sp-4;
 
-        h6 {
-            font-size: 1.3rem;
-            letter-spacing: 1px;
-            font-weight: 500;
-        }
-
-        a {
-            font-size: 1.1rem;
-            text-decoration: none;
-            color: $secondary-text;
-            letter-spacing: 0.5px;
-        }
+        h6 { font-size: $fs-xl; letter-spacing: -0.02em; }
+        a { font-size: $fs-sm; font-weight: $fw-bold; color: $primary; &:hover { text-decoration: underline; } }
     }
 
     .cities-wrapper {
         position: relative;
         width: 100%;
         overflow: hidden;
+        border-radius: $r-lg;
 
         .carousel-btn {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.15);
-            border: $btn-outline;
-            color: white;
-            width: 36px;
-            height: 36px;
+            display: grid;
+            place-items: center;
+            width: 2.5rem;
+            height: 2.5rem;
             border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            transition: background $transix;
+            background: $surface;
+            color: $text;
+            font-size: 1.5rem;
+            line-height: 1;
+            box-shadow: $shadow-md;
+            z-index: 3;
+            transition: transform $t-fast ease, background $t-fast ease;
 
-            &:hover { background: rgba(255, 255, 255, 0.25); }
-            &.left  { left: 0; }
-            &.right { right: 0; }
+            &.left { left: $sp-2; }
+            &.right { right: $sp-2; }
+            &:hover { background: $accent; transform: translateY(-50%) scale(1.08); }
         }
 
         .cities {
             display: flex;
-            flex-direction: row;
             gap: 1rem;
-            transition: transform $transix;
+            transition: transform $t-base $ease;
             will-change: transform;
+        }
+    }
 
-            .city {
-                min-width: 14rem;
-                flex-shrink: 0;
-                border-radius: 12px;
-                overflow: hidden;
-                height: 15rem;
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-                transition: $transix;
-                display: flex;
-                flex-direction: row;
-                align-items: flex-end;
+    .city {
+        position: relative;
+        flex-shrink: 0;
+        min-width: 12.5rem;
+        height: 17rem;
+        border-radius: $r-lg;
+        overflow: hidden;
+        background-color: $indigo-900;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        cursor: pointer;
+        transition: transform $t-base $ease, box-shadow $t-base $ease;
 
-                &:hover{
-                    box-shadow: 0 8px 32px 
-                    rgba(0, 0, 0, 0.45),
-                    0 2px 8px  
-                    rgba(0, 0, 0, 0.3);
-                    cursor: pointer;
-                    transform: scale(1.05);
-                }
-                .inner-container {
-                    display: flex;
-                    flex-direction: row;
-                    justify-content: space-between;
-                    align-items: center;
-                    padding: 1rem;
-                    // border: 2px solid white;
-                    width: 100%;
-
-
-                    .inner-text {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 1rem;
-
-                        h6 {
-                            font-size: 1.1rem;
-                            font-weight: 600;
-
-                        }
-
-                        p {
-                            font-size: 1rem;
-                            color: $secondary-text;
-
-                        }
-                    }
-
-                    .redirect-btn {
-                        width: 3rem;
-                        height: 3rem;
-                        background-color: $bg-color5;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                        border-radius: 50%;
-                        background-color: rgba(255, 255, 255, 0.1);
-                        backdrop-filter: blur(10px);
-                        -webkit-backdrop-filter: blur(10px);
-                        border: 1px solid rgba(255, 255, 255, 0.3);
-
-                        img {
-                            width: 20px;
-                            filter: $filter-white;
-                        }
-                    }
-                }
-            }
-
-            .city-bangkok  { background-image: url('/photos/destinations/mobile/bangkuk_mbl.jpg');  }
-            .city-toronto  { background-image: url('/photos/destinations/mobile/canada_mbl.jpg');   }
-            .city-paris    { background-image: url('/photos/destinations/mobile/france_mbl.jpeg');  }
-            .city-istanbul { background-image: url('/photos/destinations/mobile/istanbul_mbl.jpg'); }
-            .city-tokyo    { background-image: url('/photos/destinations/mobile/japan_mbl.jpeg');   }
-            .city-rome     { background-image: url('/photos/destinations/mobile/rome_mbl.jpg');     }
-            .city-capetown { background-image: url('/photos/destinations/mobile/SA_mbl.jpg');       }
-            .city-dubai    { background-image: url('/photos/destinations/mobile/UAE_mbl.jpeg');     }
-            .city-london   { background-image: url('/photos/destinations/mobile/london.jpeg');      }
-            .city-newyork  { background-image: url('/photos/destinations/mobile/usa_mbl.jpeg');     }
-
-
-
-            .hotel-bangkok  { background-image: url('/photos/hotels/bangkok_hotel.jpeg');  }
-            .hotel-toronto  { background-image: url('/photos/hotels/toronto_hotel.jpeg');   }
-            .hotel-paris    { background-image: url('/photos/hotels/paris_hotel.jpeg');  }
-            .hotel-istanbul { background-image: url('/photos/hotels/istanbul_hotel.jpeg'); }
-            .hotel-tokyo    { background-image: url('/photos/hotels/tokyo_hotel.jpeg');   }
-            .hotel-rome     { background-image: url('/photos/hotels/rome_hotel.jpeg');     }
-            .hotel-capetown { background-image: url('/photos/hotels/cape-town_hotel.jpeg');       }
-            .hotel-dubai    { background-image: url('/photos/hotels/dubai_hotel.jpeg');     }
-            .hotel-london   { background-image: url('/photos/hotels/london_hotel.jpeg');      }
-            .hotel-newyork  { background-image: url('/photos/hotels/nyc_hotel.jpeg');     }
-
-
-
-            .car-bmw  { background-image: url('/photos/cars/bmw 3.jpeg');  }
-            .car-honda_civic  { background-image: url('/photos/cars/honda civic.jpeg');   }
-            .car-honda_crv    { background-image: url('/photos/cars/honda crv.jpeg');  }
-            .car-honda_oddyssy { background-image: url('/photos/cars/honda odyssey.jpeg'); }
-            .car-hyundai_accent    { background-image: url('/photos/cars/hyundai accent.jpeg');   }
-            .car-toyota_camry     { background-image: url('/photos/cars/toyota camry.jpeg');     }
-            .car-toyota_corolla { background-image: url('/photos/cars/toyota corolla.jpeg');       }
-            .car-toyota_rav4    { background-image: url('/photos/cars/toyota rav4.jpeg');     }
-            .car-toyota_yaris   { background-image: url('/photos/cars/Toyota yaris.jpeg');      }
-            .car-volkswagon  { background-image: url('/photos/cars/volkswagon.jpeg');     }
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba($indigo-950, 0) 35%, rgba($indigo-950, 0.88) 100%);
         }
 
+        &:hover { transform: translateY(-4px); box-shadow: $shadow-md; }
+        &:hover .redirect-btn { transform: rotate(-45deg); background: $accent; }
 
+        .inner-container {
+            position: absolute;
+            inset: auto 0 0 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: $sp-2;
+            padding: $sp-4;
+            color: $text-inverse;
+        }
+
+        .inner-text {
+            min-width: 0;
+
+            h6 { font-size: $fs-lg; @include truncate; }
+            p { font-size: $fs-sm; color: $text-inverse-2; }
+            b { color: $accent; font-weight: $fw-heavy; }
+        }
+
+        .redirect-btn {
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            transition: transform $t-base $ease, background $t-fast ease;
+
+            img { width: 1rem; height: 1rem; object-fit: contain; filter: $f-ink; }
+        }
     }
-}
 
+    .city-bangkok  { background-image: url('/photos/destinations/mobile/bangkuk_mbl.jpg'); }
+    .city-toronto  { background-image: url('/photos/destinations/mobile/canada_mbl.jpg'); }
+    .city-paris    { background-image: url('/photos/destinations/mobile/france_mbl.jpeg'); }
+    .city-istanbul { background-image: url('/photos/destinations/mobile/istanbul_mbl.jpg'); }
+    .city-tokyo    { background-image: url('/photos/destinations/mobile/japan_mbl.jpeg'); }
+    .city-rome     { background-image: url('/photos/destinations/mobile/rome_mbl.jpg'); }
+    .city-capetown { background-image: url('/photos/destinations/mobile/SA_mbl.jpg'); }
+    .city-dubai    { background-image: url('/photos/destinations/mobile/UAE_mbl.jpeg'); }
+    .city-london   { background-image: url('/photos/destinations/mobile/london.jpeg'); }
+    .city-newyork  { background-image: url('/photos/destinations/mobile/usa_mbl.jpeg'); }
 
+    .hotel-bangkok  { background-image: url('/photos/hotels/bangkok_hotel.jpeg'); }
+    .hotel-toronto  { background-image: url('/photos/hotels/toronto_hotel.jpeg'); }
+    .hotel-paris    { background-image: url('/photos/hotels/paris_hotel.jpeg'); }
+    .hotel-istanbul { background-image: url('/photos/hotels/istanbul_hotel.jpeg'); }
+    .hotel-tokyo    { background-image: url('/photos/hotels/tokyo_hotel.jpeg'); }
+    .hotel-rome     { background-image: url('/photos/hotels/rome_hotel.jpeg'); }
+    .hotel-capetown { background-image: url('/photos/hotels/cape-town_hotel.jpeg'); }
+    .hotel-dubai    { background-image: url('/photos/hotels/dubai_hotel.jpeg'); }
+    .hotel-london   { background-image: url('/photos/hotels/london_hotel.jpeg'); }
+    .hotel-newyork  { background-image: url('/photos/hotels/nyc_hotel.jpeg'); }
 
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    .car-bmw { background-image: url('/photos/cars/bmw 3.jpeg'); }
+    .car-honda_civic { background-image: url('/photos/cars/honda civic.jpeg'); }
+    .car-honda_crv { background-image: url('/photos/cars/honda crv.jpeg'); }
+    .car-honda_oddyssy { background-image: url('/photos/cars/honda odyssey.jpeg'); }
+    .car-hyundai_accent { background-image: url('/photos/cars/hyundai accent.jpeg'); }
+    .car-toyota_camry { background-image: url('/photos/cars/toyota camry.jpeg'); }
+    .car-toyota_corolla { background-image: url('/photos/cars/toyota corolla.jpeg'); }
+    .car-toyota_rav4 { background-image: url('/photos/cars/toyota rav4.jpeg'); }
+    .car-toyota_yaris { background-image: url('/photos/cars/Toyota yaris.jpeg'); }
+    .car-volkswagon { background-image: url('/photos/cars/volkswagon.jpeg'); }
 }

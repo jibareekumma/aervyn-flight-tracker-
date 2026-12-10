@@ -1,222 +1,223 @@
 .destination-section {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  opacity: 0;
-  animation: slideUp 0.6s ease-out 0.4s forwards;
+  margin-top: 2.5rem;
 }
 .destination-section .texts {
   display: flex;
-  flex-direction: row;
+  align-items: baseline;
   justify-content: space-between;
-  width: 100%;
+  margin-bottom: 1rem;
 }
 .destination-section .texts h6 {
-  font-size: 1.3rem;
-  letter-spacing: 1px;
-  font-weight: 500;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
 }
 .destination-section .texts a {
-  font-size: 1.1rem;
-  text-decoration: none;
-  color: rgb(209, 209, 216);
-  letter-spacing: 0.5px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #3B42E6;
+}
+.destination-section .texts a:hover {
+  text-decoration: underline;
 }
 .destination-section .cities-wrapper {
   position: relative;
   width: 100%;
   overflow: hidden;
+  border-radius: 20px;
 }
 .destination-section .cities-wrapper .carousel-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
-  width: 36px;
-  height: 36px;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-  transition: background 0.5s ease-in-out;
-}
-.destination-section .cities-wrapper .carousel-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: #FFFFFF;
+  color: #12143A;
+  font-size: 1.5rem;
+  line-height: 1;
+  box-shadow: 0 10px 28px rgba(22, 26, 74, 0.1);
+  z-index: 3;
+  transition: transform 0.18s ease, background 0.18s ease;
 }
 .destination-section .cities-wrapper .carousel-btn.left {
-  left: 0;
+  left: 0.5rem;
 }
 .destination-section .cities-wrapper .carousel-btn.right {
-  right: 0;
+  right: 0.5rem;
+}
+.destination-section .cities-wrapper .carousel-btn:hover {
+  background: #C7F23B;
+  transform: translateY(-50%) scale(1.08);
 }
 .destination-section .cities-wrapper .cities {
   display: flex;
-  flex-direction: row;
   gap: 1rem;
-  transition: transform 0.5s ease-in-out;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
-.destination-section .cities-wrapper .cities .city {
-  min-width: 14rem;
+.destination-section .city {
+  position: relative;
   flex-shrink: 0;
-  border-radius: 12px;
+  min-width: 12.5rem;
+  height: 17rem;
+  border-radius: 20px;
   overflow: hidden;
-  height: 15rem;
+  background-color: #161A4A;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  transition: 0.5s ease-in-out;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-}
-.destination-section .cities-wrapper .cities .city:hover {
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
   cursor: pointer;
-  transform: scale(1.05);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.destination-section .cities-wrapper .cities .city .inner-container {
+.destination-section .city::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 16, 51, 0) 35%, rgba(14, 16, 51, 0.88) 100%);
+}
+.destination-section .city:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(22, 26, 74, 0.1);
+}
+.destination-section .city:hover .redirect-btn {
+  transform: rotate(-45deg);
+  background: #C7F23B;
+}
+.destination-section .city .inner-container {
+  position: absolute;
+  inset: auto 0 0 0;
   display: flex;
-  flex-direction: row;
+  align-items: flex-end;
   justify-content: space-between;
-  align-items: center;
+  gap: 0.5rem;
   padding: 1rem;
-  width: 100%;
+  color: #FFFFFF;
 }
-.destination-section .cities-wrapper .cities .city .inner-container .inner-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.destination-section .city .inner-text {
+  min-width: 0;
 }
-.destination-section .cities-wrapper .cities .city .inner-container .inner-text h6 {
-  font-size: 1.1rem;
-  font-weight: 600;
+.destination-section .city .inner-text h6 {
+  font-size: 1.125rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.destination-section .cities-wrapper .cities .city .inner-container .inner-text p {
-  font-size: 1rem;
-  color: rgb(209, 209, 216);
+.destination-section .city .inner-text p {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.72);
 }
-.destination-section .cities-wrapper .cities .city .inner-container .redirect-btn {
-  width: 3rem;
-  height: 3rem;
-  background-color: rgb(141, 154, 160);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.destination-section .city .inner-text b {
+  color: #C7F23B;
+  font-weight: 800;
+}
+.destination-section .city .redirect-btn {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.92);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
 }
-.destination-section .cities-wrapper .cities .city .inner-container .redirect-btn img {
-  width: 20px;
-  filter: brightness(0) invert(1) saturate(0.1) brightness(0.85);
+.destination-section .city .redirect-btn img {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
-.destination-section .cities-wrapper .cities .city-bangkok {
+.destination-section .city-bangkok {
   background-image: url("/photos/destinations/mobile/bangkuk_mbl.jpg");
 }
-.destination-section .cities-wrapper .cities .city-toronto {
+.destination-section .city-toronto {
   background-image: url("/photos/destinations/mobile/canada_mbl.jpg");
 }
-.destination-section .cities-wrapper .cities .city-paris {
+.destination-section .city-paris {
   background-image: url("/photos/destinations/mobile/france_mbl.jpeg");
 }
-.destination-section .cities-wrapper .cities .city-istanbul {
+.destination-section .city-istanbul {
   background-image: url("/photos/destinations/mobile/istanbul_mbl.jpg");
 }
-.destination-section .cities-wrapper .cities .city-tokyo {
+.destination-section .city-tokyo {
   background-image: url("/photos/destinations/mobile/japan_mbl.jpeg");
 }
-.destination-section .cities-wrapper .cities .city-rome {
+.destination-section .city-rome {
   background-image: url("/photos/destinations/mobile/rome_mbl.jpg");
 }
-.destination-section .cities-wrapper .cities .city-capetown {
+.destination-section .city-capetown {
   background-image: url("/photos/destinations/mobile/SA_mbl.jpg");
 }
-.destination-section .cities-wrapper .cities .city-dubai {
+.destination-section .city-dubai {
   background-image: url("/photos/destinations/mobile/UAE_mbl.jpeg");
 }
-.destination-section .cities-wrapper .cities .city-london {
+.destination-section .city-london {
   background-image: url("/photos/destinations/mobile/london.jpeg");
 }
-.destination-section .cities-wrapper .cities .city-newyork {
+.destination-section .city-newyork {
   background-image: url("/photos/destinations/mobile/usa_mbl.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-bangkok {
+.destination-section .hotel-bangkok {
   background-image: url("/photos/hotels/bangkok_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-toronto {
+.destination-section .hotel-toronto {
   background-image: url("/photos/hotels/toronto_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-paris {
+.destination-section .hotel-paris {
   background-image: url("/photos/hotels/paris_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-istanbul {
+.destination-section .hotel-istanbul {
   background-image: url("/photos/hotels/istanbul_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-tokyo {
+.destination-section .hotel-tokyo {
   background-image: url("/photos/hotels/tokyo_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-rome {
+.destination-section .hotel-rome {
   background-image: url("/photos/hotels/rome_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-capetown {
+.destination-section .hotel-capetown {
   background-image: url("/photos/hotels/cape-town_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-dubai {
+.destination-section .hotel-dubai {
   background-image: url("/photos/hotels/dubai_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-london {
+.destination-section .hotel-london {
   background-image: url("/photos/hotels/london_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .hotel-newyork {
+.destination-section .hotel-newyork {
   background-image: url("/photos/hotels/nyc_hotel.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-bmw {
+.destination-section .car-bmw {
   background-image: url("/photos/cars/bmw 3.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-honda_civic {
+.destination-section .car-honda_civic {
   background-image: url("/photos/cars/honda civic.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-honda_crv {
+.destination-section .car-honda_crv {
   background-image: url("/photos/cars/honda crv.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-honda_oddyssy {
+.destination-section .car-honda_oddyssy {
   background-image: url("/photos/cars/honda odyssey.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-hyundai_accent {
+.destination-section .car-hyundai_accent {
   background-image: url("/photos/cars/hyundai accent.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-toyota_camry {
+.destination-section .car-toyota_camry {
   background-image: url("/photos/cars/toyota camry.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-toyota_corolla {
+.destination-section .car-toyota_corolla {
   background-image: url("/photos/cars/toyota corolla.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-toyota_rav4 {
+.destination-section .car-toyota_rav4 {
   background-image: url("/photos/cars/toyota rav4.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-toyota_yaris {
+.destination-section .car-toyota_yaris {
   background-image: url("/photos/cars/Toyota yaris.jpeg");
 }
-.destination-section .cities-wrapper .cities .car-volkswagon {
+.destination-section .car-volkswagon {
   background-image: url("/photos/cars/volkswagon.jpeg");
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}/*# sourceMappingURL=Destination.css.map */
+/*# sourceMappingURL=Destination.css.map */

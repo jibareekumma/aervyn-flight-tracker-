@@ -1,23 +1,306 @@
-* {
-  margin: 0;
-  padding: 0;
+:root {
+  color-scheme: light;
+  --indigo-950: #0E1033;
+  --indigo-900: #161A4A;
+  --indigo-800: #20267A;
+  --primary: #3B42E6;
+  --primary-hover: #2F36CC;
+  --primary-soft: #E9EBFF;
+  --secondary: #B4BBFF;
+  --secondary-soft: #D9DCFF;
+  --accent: #C7F23B;
+  --accent-ink: #1B2400;
+  --bg: #F4F5FC;
+  --surface: #FFFFFF;
+  --surface-2: #ECEEFB;
+  --border: #DDE0F3;
+  --border-strong: #C3C8E8;
+  --text: #12143A;
+  --text-2: #4E5380;
+  --text-3: #7C81A8;
+  --success: #17A36B;
+  --danger: #E5395B;
+  --warning: #F2A516;
+  --font-sans: Ubuntu Sans, Fira Sans, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-family: "Ubuntu Sans", "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
-  font-size: 62.5%;
+  min-width: 320px;
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background: #F4F5FC;
+  -webkit-text-size-adjust: 100%;
 }
 
-@font-face {
-  src: url(fonts/sora/Sora-Regular.ttf);
-  font-family: sora;
-}
-@font-face {
-  src: url(fonts/play-fair/PlayfairDisplay-Regular.ttf);
-  font-family: playfair;
-}
 body {
-  background-color: rgb(15, 38, 46);
-  color: white;
-  font-family: playfair;
-}/*# sourceMappingURL=index.css.map */
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #F4F5FC;
+  color: #12143A;
+  font-family: "Ubuntu Sans", "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure {
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: #3B42E6;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+select, input {
+  outline: none;
+}
+
+::selection {
+  background: #C7F23B;
+  color: #1B2400;
+}
+
+:focus-visible {
+  outline: 3px solid #3B42E6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C3C8E8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-4px);
+  }
+  to {
+    transform: translateX(4px);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.app-state {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background: #0E1033;
+  color: rgba(255, 255, 255, 0.72);
+}
+.app-state__spinner {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  border-top-color: #C7F23B;
+  animation: spin 0.8s linear infinite;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: #ECEEFB;
+  border-radius: 14px;
+  width: 100%;
+}
+.filter-tabs button {
+  flex: 1;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: calc(14px - 4px);
+  color: #4E5380;
+  font-weight: 500;
+  text-transform: capitalize;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.filter-tabs button:hover {
+  color: #12143A;
+}
+.filter-tabs button.active {
+  background: #FFFFFF;
+  color: #3B42E6;
+  box-shadow: 0 1px 2px rgba(22, 26, 74, 0.06), 0 2px 8px rgba(22, 26, 74, 0.05);
+  font-weight: 700;
+}
+@media (min-width: 768px) {
+  .filter-tabs {
+    width: fit-content;
+  }
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.section-header h3 {
+  font-size: 1.125rem;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: #C7F23B;
+  color: #1B2400;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 16, 51, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+  z-index: 40;
+}
+.overlay.overlay--active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.image-fallback {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #161A4A, #3B42E6);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.airline-logo-fallback {
+  display: inline-grid;
+  place-items: center;
+  background: #E9EBFF;
+  color: #3B42E6;
+  font-weight: 800;
+  border-radius: 8px;
+}
+
+img.favorited,
+.favorited img,
+img[src*=favorite_icon].favorited {
+  filter: brightness(0) saturate(100%) invert(47%) sepia(9%) saturate(5623%) hue-rotate(301deg) brightness(88%) contrast(106%);
+  animation: pop 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*# sourceMappingURL=index.css.map */

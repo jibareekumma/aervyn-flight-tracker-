@@ -1,29 +1,19 @@
 
 
 
-import { useState, useEffect } from "react"
-import { supabase } from "../lib/supabaseClient"
 
 import "../css/Header.css"
 import bellIcon from "/icons/bell_icon.png"
-import favoriteIcon from "/icons/favorite_icon.png"
 import { useProfile } from "../context/ProfileContext"
+import { useAuth } from "../context/AuthContext"
 import { useNavigate } from "react-router-dom"
 
 const Header = function({ activeTabs, setActiveTabs } ){
-    const [userName, setUserName] = useState("")
-
-    const { profileImg } = useProfile()
-
-    useEffect(() => {
-        const getUser = async () => {
-            const { data: { user } } = await supabase.auth.getUser()
-            if (user) {
-                setUserName(user.user_metadata?.full_name || "User")
-            }
-        }
-        getUser()
-    }, [])
+    const { profileImg, profileName } = useProfile()
+    const { user } = useAuth()
+    const userName = profileName !== "User Name"
+        ? profileName
+        : user?.user_metadata?.full_name || "User"
     const today = new Date().toLocaleDateString('en-US', {
         weekday: 'long', 
         day: 'numeric',

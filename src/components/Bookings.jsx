@@ -1,7 +1,7 @@
 
 
 
-import React, { useState } from "react";
+import { useState } from "react";
 
 
 
@@ -25,7 +25,6 @@ import { useNavigate } from "react-router-dom";
 
 const Bookings = () => {
   const [filter, setFilter] = useState("all");
-  const [sort, setSort] = useState("upcoming");
 
   const navigate = useNavigate();
   return (

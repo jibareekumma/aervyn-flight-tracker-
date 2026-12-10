@@ -1,491 +1,263 @@
-
-
-
-$secondary-text: rgb(209, 209, 216);
-$bg-color1: rgba(10, 13, 20);
-$transix: 0.5s ease-in-out;
-$filter-white: brightness(0) invert(1);
-$btn-outline: 1px solid rgba(255, 255, 255, 0.3);
-$bg-color2: rgba(10, 13, 20, 0.55);
-
-$entrance-animation: slideUp 0.6s ease-out 0.2s forwards;
-$opacity: 0;
-
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-
-@font-face {
-    src: url(fonts/sora/Sora-Regular.ttf);
-    font-family: sora;
-}
-
-@font-face {
-    src: url(fonts/play-fair/PlayfairDisplay-Regular.ttf);
-    font-family: playfair;
-}
-
+@use "variables" as *;
+@use "mixins" as *;
 
 .body-container {
-    padding-bottom: 3rem;
+    position: relative;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    height: 100vh;
-    background-image: url("/photos/bg image mbl.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
+    overflow: hidden;
+    color: $text-inverse;
+    background:
+        linear-gradient(165deg, rgba($indigo-950, 0.8) 0%, rgba($indigo-900, 0.62) 55%, rgba($primary, 0.55) 100%),
+        url("/photos/bg image mbl.jpg") center / cover no-repeat,
+        $indigo-950;
 
+    @include md {
+        background:
+            linear-gradient(110deg, rgba($indigo-950, 0.92) 0%, rgba($indigo-900, 0.7) 50%, rgba($primary, 0.45) 100%),
+            url("/photos/bg image dsk.png") center / cover no-repeat,
+            $indigo-950;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 12rem;
+        right: -17rem;
+        width: 32rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 1.5px dashed rgba(255, 255, 255, 0.22);
+        background: radial-gradient(circle at 50% 0, $accent 0 7px, transparent 8px);
+        animation: spin 48s linear infinite;
+        pointer-events: none;
+
+        @include md { top: 50%; right: -12rem; width: 50rem; margin-top: -25rem; }
+    }
+}
 
 .intro-header {
-    margin-top: 2rem;
-    margin-left: 2rem;
-    margin-right: 2rem;
+    position: relative;
+    z-index: 5;
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
     align-items: center;
-    gap: 1.5rem;
-    height: auto;
-    opacity: $opacity;
-    animation: $entrance-animation;
+    justify-content: space-between;
+    width: 100%;
+    max-width: $content-max;
+    margin: 0 auto;
+    padding: $sp-5 $sp-4;
+    animation: fade 0.7s ease both;
 
-    .logo-image {
-        // flex-shrink: 0;
-        width: 12rem;
-        height: 5rem;
-        
-        opacity: $opacity;
-        animation: $entrance-animation;
-       
-        
-    }
+    @include md { padding: $sp-6 $sp-8; }
+
+    .logo-image { height: 2.2rem; width: auto; object-fit: contain; }
 
     .hamburger-menu {
-        flex-shrink: 0;
-        width: 4rem;
-        height: 3rem;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: none;
-        border: none;
-        box-shadow: none;
-        transition: background-color $transix;
-        opacity: $opacity;
-        animation: $entrance-animation;
-        
-        filter: brightness(0) invert(1);
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0.7rem;
+        object-fit: contain;
+        border-radius: $r-md;
+        background: rgba(255, 255, 255, 0.1);
+        filter: $f-on-dark;
+        cursor: pointer;
+        transition: background $t-fast ease;
 
-        &:hover {
-            cursor: pointer;
+        &:hover { background: rgba(255, 255, 255, 0.2); }
+        @include md { display: none; }
+    }
+
+    .desktop-nav {
+        display: none;
+
+        @include md { display: flex; align-items: center; gap: $sp-8; }
+
+        .nav-items { display: flex; gap: $sp-6; }
+
+        a {
+            position: relative;
+            color: $text-inverse-2;
+            font-weight: $fw-medium;
+            transition: color $t-fast ease;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: -4px;
+                width: 100%;
+                height: 2px;
+                background: $accent;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform $t-base $ease;
+            }
+
+            &:hover { color: $text-inverse; }
+            &:hover::after { transform: scaleX(1); }
         }
 
-        img {
-            width: 3rem;
-            height: 3rem;
-            filter: brightness(0) invert(1);
-        }
+        .desktop-nav-cta { @include btn-accent; min-height: 2.75rem; padding: 0 $sp-6; }
     }
 }
-
-
-main {
-    width: 80%;
-    margin: 0 10%;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-    color: white;
-
-    .intro-texts {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        width: 100%;
-        opacity: $opacity;
-        animation: $entrance-animation;
-
-
-        h4 {
-            font-size: 5rem;
-            line-height: 5rem;
-            color: white;
-            font-weight: 600;
-            word-spacing: 1px;
-            opacity: $opacity;
-            animation: $entrance-animation;
-
-            i {
-                font-weight: 300;
-                font-size: 4rem;
-                color: $secondary-text;
-            }
-        }
-
-        p {
-            font-size: 2rem;
-            letter-spacing: 0.5px;
-            word-spacing: 2px;
-            font-weight: 400;
-            color: $secondary-text;
-            opacity: $opacity;
-            animation: $entrance-animation;
-        }
-    }
-
-    .intro-btns {
-        width: 100%;
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        opacity: $opacity;
-        animation: $entrance-animation;
-
-        button {
-            width: 100%;
-            height: 4rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            letter-spacing: 1px;
-            font-size: 1.5rem;
-            background-color: white;
-            border: none;
-            border-radius: 15px;
-            font-weight: 500;
-            color: black;
-            font-family: sora;
-            transition: background-color $transix, color $transix;
-
-            &:hover {
-                cursor: pointer;
-                background-color: $bg-color1;
-                color: white;
-            }
-        }
-
-        #login-btn {
-            background-color: transparent;
-            color: white;
-            border: 0.5px solid rgb(46, 56, 80);
-
-            &:hover {
-                background-color: $bg-color1;
-                color: white;
-            }
-        }
-    }
-}
-
 
 .menu-overlay {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.45);
-    display: flex;
-    justify-content: flex-end;
-    z-index: 999;
-    animation: fadeIn 0.3s ease;
-    opacity: $opacity;
-    animation: $entrance-animation;
+    z-index: 50;
+    background: $scrim;
+    backdrop-filter: blur(6px);
+    animation: fade 0.25s ease both;
 }
-
 
 .menu-drawer {
-    width: 25rem;
-    height: 100vh;
-    background: rgba(10, 13, 20, 0.96);
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.45);
-    animation: slideIn 0.35s ease;
-}
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(86vw, 22rem);
+    padding: $sp-6;
+    background: $indigo-950;
+    border-left: 1px solid $line-inverse;
+    box-shadow: $shadow-lg;
+    animation: drawer 0.4s $ease both;
 
+    .menu-close-btn {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-left: auto;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        color: $text-inverse;
+        font-size: $fs-lg;
+        transition: background $t-fast ease, transform $t-fast ease;
 
-.menu-close-btn {
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 2rem;
-    align-self: flex-end;
-    cursor: pointer;
-    transition: transform 0.3s ease, color 0.3s ease;
-    opacity: $opacity;
-    animation: $entrance-animation;
-
-    &:hover {
-        transform: rotate(90deg);
-        color: $secondary-text;
-    }
-}
-
-
-.menu-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    margin-top: 4rem;
-    padding: 0;
-    opacity: $opacity;
-    animation: $entrance-animation;
-
-    li a {
-        text-decoration: none;
-        color: white;
-        font-size: 1.4rem;
-        font-family: sora;
-        letter-spacing: 1px;
-        transition: color 0.3s ease;
-        position: relative;
-
-        &::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -0.4rem;
-            width: 0%;
-            height: 2px;
-            background: white;
-            transition: width 0.3s ease;
-        }
-
-        &:hover {
-            color: $secondary-text;
-
-            &::after {
-                width: 100%;
-            }
-        }
-    }
-}
-
-
-.stats-bar {
-    display: none;
-}
-
-.desktop-nav {
-    display: none;
-}
-
-
-@keyframes slideIn {
-    from { transform: translateX(100%); }
-    to   { transform: translateX(0); }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-
-@media (min-width: 768px) {
-
-    .body-container{
-        background-image: url("/photos/bg image dsk.png");
+        &:hover { background: $accent; color: $accent-ink; transform: rotate(90deg); }
     }
 
-    header{
-        // border-bottom: 3px solid white;
-        align-items: center;
-
-        .logo-image{
-            width: 15rem;
-            height: 7rem;
-        }
-    }
-    
-    nav.hamburger-menu{
-        img{
-        display: none;
-        
-        }
-    }
-    .hamburger-menu {
-        display: none;
-    }
-
-    .desktop-nav {
-        display: flex;
-        justify-content: space-between;
-        gap: 3rem;
-        margin-right: 2rem;
-
-        .nav-items{
-            // border: 2px solid white;
-            display: flex;
-            flex-direction: row;
-            gap: 1.5rem;
-            align-items: flex-end;
-        }
+    .menu-list {
+        margin-top: $sp-8;
+        display: grid;
+        gap: $sp-2;
 
         a {
-            text-decoration: none;
-            color: rgba(255, 255, 255, 0.8);
-            font-family: sora;
-            font-size: 1.2rem;
-            letter-spacing: 0.5px;
-            transition: color 0.3s ease;
+            display: block;
+            padding: $sp-4;
+            border-radius: $r-md;
+            font-size: $fs-xl;
+            font-weight: $fw-bold;
+            color: $text-inverse;
+            cursor: pointer;
+            transition: background $t-fast ease, color $t-fast ease, padding $t-fast ease;
 
-            &:hover {
-                color: white;
-                border-bottom: 1px solid white;
-            }
-        }
-
-         
-
-        .desktop-nav-cta {
-            background: transparent;
-            color: $secondary-text;
-            border: $btn-outline;
-            border-radius: 15px;
-            width: 10rem;
-            height: 3.5rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: sora;
-            font-size: 1rem;
-            font-weight: 400;
-            letter-spacing: 1px;
-            transition: background $transix, color $transix;
-
-            &:hover {
-                background: $bg-color2;
-                color: white;
-                cursor: pointer;
-                border: none;
-            }
-
-           
-        }
-    }
-
-    
-
-    main {
-        width: 55%;
-        margin-left: 5%;
-        margin-right: 0;
-        justify-content: center;
-        gap: 2rem;
-
-        .intro-texts {
-            h4 {
-                font-size: 4rem;
-                line-height: 4.5rem;
-            }
-
-            i {
-                font-size: 3.5rem;
-            }
-
-            p {
-                font-size: 1.2rem;
-                max-width: 38rem;
-            }
-        }
-
-        .intro-btns {
-            flex-direction: row;
-            gap: 1.2rem;
-            width: auto;
-
-            button {
-                width: auto;
-                padding: 0 2.5rem;
-                border-radius: 999px;
-            }
-
-            #login-btn {
-                display: flex;
-                align-items: center;
-                gap: 0.6rem;
-                border: 1px solid rgba(255, 255, 255, 0.3);
-                background-color: transparent;
-                &:hover{
-                    border: none;
-                }
-            }
-        }
-    }
-
-    .stats-bar {
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        background: rgba(10, 13, 20, 0.55);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 16px;
-        padding: 1.5rem 2.5rem;
-        width: fit-content;
-        margin-top: 1rem;
-        opacity: $opacity;
-        animation: $entrance-animation;
-
-        .stat-item {
-            display: flex;
-            flex-direction: row;
-            gap: 1rem;
-            align-items: center;
-
-            .stat-image{
-                width: 30px;
-                height: 30px;
-                filter: $filter-white;
-
-            }
-
-            .stat-number {
-                font-family: playfair;
-                font-size: 1.6rem;
-                font-weight: 700;
-                color: white;
-            }
-
-            .stat-label {
-                font-family: sora;
-                font-size: 0.75rem;
-                color: $secondary-text;
-                letter-spacing: 0.5px;
-            }
-        }
-
-        .stat-divider {
-            width: 1px;
-            height: 2.5rem;
-            background: rgba(255, 255, 255, 0.15);
-            opacity: $opacity;
-            animation: $entrance-animation;
+            &:hover { background: rgba(255, 255, 255, 0.08); color: $accent; padding-left: $sp-6; }
         }
     }
 }
 
-.stat-texts{
+@keyframes drawer { from { transform: translateX(100%); } to { transform: none; } }
+
+.body-container main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    justify-content: center;
+    gap: $sp-8;
+    width: 100%;
+    max-width: $content-max;
+    margin: 0 auto;
+    padding: $sp-8 $sp-4 $sp-10;
+
+    @include md { padding: $sp-8; gap: $sp-10; }
+}
+
+.intro-texts {
+    max-width: 40rem;
+    animation: rise 0.8s $ease 0.1s both;
+
+    h4 {
+        font-size: clamp(2.4rem, 8.5vw, $fs-4xl);
+        font-weight: $fw-heavy;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+
+        i { font-style: normal; box-shadow: inset 0 -0.16em 0 rgba($accent, 0.7); }
+    }
+
+    p {
+        margin-top: $sp-4;
+        max-width: 30rem;
+        font-size: $fs-lg;
+        color: $text-inverse-2;
+        text-wrap: pretty;
+    }
+}
+
+.intro-btns {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-3;
+    animation: rise 0.8s $ease 0.25s both;
+
+    @include md { flex-direction: row; }
+
+    .intro-button { @include btn-accent; min-height: 3.4rem; padding: 0 $sp-10; font-size: $fs-lg; }
+
+    #login-btn {
+        min-height: 3.4rem;
+        padding: 0 $sp-10;
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        border-radius: $r-md;
+        color: $text-inverse;
+        font-weight: $fw-bold;
+        font-size: $fs-lg;
+        transition: background $t-fast ease, border-color $t-fast ease;
+
+        &:hover { background: rgba(255, 255, 255, 0.1); border-color: $text-inverse; }
+    }
+}
+
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $sp-5 $sp-4;
+    padding: $sp-5;
+    border: 1px solid $line-inverse;
+    border-radius: $r-xl;
+    background: rgba($indigo-950, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: rise 0.8s $ease 0.4s both;
+
+    @include md { grid-template-columns: repeat(4, 1fr); padding: $sp-6 $sp-8; max-width: 52rem; }
+
+    .stat-divider { display: none; }
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: $sp-3;
+        min-width: 0;
+    }
+
+    .stat-image {
+        flex-shrink: 0;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0.65rem;
+        object-fit: contain;
+        border-radius: $r-md;
+        background: rgba(199, 242, 59, 0.14);
+        filter: $f-lime;
+    }
+
+    .stat-texts { display: flex; flex-direction: column; min-width: 0; }
+    .stat-number { font-size: $fs-xl; font-weight: $fw-heavy; letter-spacing: -0.02em; }
+    .stat-label { font-size: $fs-xs; color: $text-inverse-2; @include truncate; }
 }

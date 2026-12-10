@@ -1,0 +1,142 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+@mixin sheet-shell {
+    position: fixed;
+    inset: auto 0 0 0;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: $sp-5 $sp-4 0;
+    background: $surface;
+    border-radius: $r-xl $r-xl 0 0;
+    box-shadow: $shadow-lg;
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 0.45s $ease, visibility 0.45s;
+    z-index: 60;
+
+    @include md { display: none; }
+}
+
+@mixin sheet-active { transform: none; visibility: visible; }
+
+@mixin modal-shell {
+    display: none;
+
+    @include md {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: min(64rem, 92vw);
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: $sp-8;
+        background: $surface;
+        border-radius: $r-xl;
+        box-shadow: $shadow-lg;
+        transform: translate(-50%, -46%) scale(0.97);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 0.4s $ease, opacity 0.3s ease, visibility 0.4s;
+        z-index: 60;
+    }
+}
+
+@mixin modal-active { @include md { transform: translate(-50%, -50%); opacity: 1; visibility: visible; } }
+
+@mixin dotted-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 12px;
+    width: 100%;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        top: 50%;
+        border-top: 2px dashed $border-strong;
+    }
+}
+
+@mixin track-dot {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: $primary;
+    box-shadow: 0 0 0 3px $primary-soft;
+
+    &:last-child { background: $accent; box-shadow: 0 0 0 3px $accent-soft; }
+}
+
+@mixin icon-action {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+    cursor: pointer;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $text-2;
+    transition: color $t-fast ease;
+
+    img { width: 1.2rem; height: 1.2rem; object-fit: contain; filter: $f-ink; }
+    img.favorited { filter: $f-danger; }
+    &:hover { color: $primary; }
+}
+
+@mixin footer-bar {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    margin: $sp-5 (-$sp-4) 0;
+    padding: $sp-3 $sp-4 calc(#{$sp-3} + env(safe-area-inset-bottom, 0px));
+    background: $surface;
+    border-top: 1px solid $border;
+    z-index: 2;
+}
+
+@mixin book-button {
+    flex: 1;
+    @include btn-primary;
+    justify-content: space-between;
+    gap: $sp-2;
+    min-height: 3.25rem;
+    padding: 0 $sp-4;
+
+    p { font-weight: $fw-bold; white-space: nowrap; }
+    img { width: 1.1rem; height: 1.1rem; object-fit: contain; filter: $f-on-dark; transition: transform $t-fast ease; }
+    &:hover img { transform: translateX(4px); }
+}
+
+@mixin side-card {
+    padding: $sp-4;
+    border: 1px solid $border;
+    border-radius: $r-lg;
+    background: $bg;
+
+    p { font-size: $fs-sm; color: $text-2; }
+    h3 { margin-top: 2px; font-size: $fs-2xl; letter-spacing: -0.02em; color: $primary; }
+    h6 { font-size: $fs-md; }
+}
+
+@mixin modal-footer-block {
+    margin-top: $sp-6;
+    padding-top: $sp-4;
+    border-top: 1px solid $border;
+}
+
+@mixin sheet-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $sp-3;
+}
+
+@mixin section-title { font-size: $fs-lg; margin-bottom: $sp-3; }

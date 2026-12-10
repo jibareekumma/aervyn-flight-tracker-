@@ -6,7 +6,6 @@ import leftArrow from "/icons/left_arrow_icon.png"
 import rightArrow from "/icons/right_arr.png"
 import selectArrow from "/icons/select arrow.png"
 import twoSideArrow from "/icons/toandfro_icon.png"
-import dotIcon from "/icons/dot_icon.png"
 import rightArrowDsk from "/icons/right_arrow_dsk.png"
 import leftArrowDsk from "/icons/left_arrow_dsk.png"
 

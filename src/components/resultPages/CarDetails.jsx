@@ -3,10 +3,9 @@
 import favoriteIcon from "/icons/favorite_icon.png"
 import shareIcon from "/icons/share_icon.png"
 import rightArrow from "/icons/right_arr.png"
-import locationIcon from "/icons/location.png"
 
 import "../../css/CarDetail.css"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { useFavorites } from "../../context/FavoriteContext"
 
 const CarDetails = function ({
@@ -18,17 +17,12 @@ const CarDetails = function ({
     onImageError
 }) {
 
-    const [displayCar, setDisplayCar] = useState(null);
+    const displayCar = selectedCar;
     const { isFavorite, toggleFavorite } = useFavorites()
     const carIsFavorited = displayCar ? isFavorite(displayCar, "car") : false
 
     useEffect(() => {
-        if (selectedCar) {
-            setDisplayCar(selectedCar)
-            document.body.style.overflow = "hidden"
-        } else {
-            document.body.style.overflow = ""
-        }
+        document.body.style.overflow = selectedCar ? "hidden" : "";
         return () => {
             document.body.style.overflow = ""
         }

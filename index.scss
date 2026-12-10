@@ -1,39 +1,194 @@
+@use "./src/css/variables" as *;
 
+:root {
+    color-scheme: light;
+    --indigo-950: #{$indigo-950};
+    --indigo-900: #{$indigo-900};
+    --indigo-800: #{$indigo-800};
+    --primary: #{$primary};
+    --primary-hover: #{$primary-hover};
+    --primary-soft: #{$primary-soft};
+    --secondary: #{$secondary};
+    --secondary-soft: #{$secondary-soft};
+    --accent: #{$accent};
+    --accent-ink: #{$accent-ink};
+    --bg: #{$bg};
+    --surface: #{$surface};
+    --surface-2: #{$surface-2};
+    --border: #{$border};
+    --border-strong: #{$border-strong};
+    --text: #{$text};
+    --text-2: #{$text-2};
+    --text-3: #{$text-3};
+    --success: #{$success};
+    --danger: #{$danger};
+    --warning: #{$warning};
+    --font-sans: #{$font-sans};
+    font-family: $font-sans;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
 
+*, *::before, *::after { box-sizing: border-box; }
 
-$secondary-text: rgb(209, 209, 216);
-$bg-color1: rgba(10, 13, 20);
-$transix: 0.5s ease-in-out;
-$filter-white: brightness(0) invert(1);
-$btn-outline: 1px solid rgba(255, 255, 255, 0.3);
-$bg-color2: rgba(10, 13, 20, 0.55);
-$bg-color3: rgba(15, 38, 46);
+html {
+    min-width: 320px;
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background: $bg;
+    -webkit-text-size-adjust: 100%;
+}
 
-
-
-*{
+body {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    min-width: 320px;
+    min-height: 100vh;
+    background: $bg;
+    color: $text;
+    font-family: $font-sans;
+    font-size: $fs-md;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
 }
 
-html{
-    font-size: 62.5%;
+#root { min-height: 100vh; }
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure { margin: 0; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.2; font-weight: $fw-bold; letter-spacing: -0.01em; }
+ul, ol { padding: 0; list-style: none; }
+a { color: $primary; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+button:disabled { cursor: not-allowed; }
+select, input { outline: none; }
+
+::selection { background: $accent; color: $accent-ink; }
+
+:focus-visible { outline: 3px solid $primary; outline-offset: 2px; border-radius: 4px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: $border-strong; border-radius: $r-pill; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: scale(1); } }
+@keyframes drift { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.app-state {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: $sp-4;
+    background: $indigo-950;
+    color: $text-inverse-2;
+
+    &__spinner {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        border: 3px solid $line-inverse;
+        border-top-color: $accent;
+        animation: spin 0.8s linear infinite;
+    }
 }
 
-@font-face{
-    src: url(fonts/sora/Sora-Regular.ttf);
-    font-family: sora;
+.filter-tabs {
+    display: flex;
+    gap: $sp-1;
+    padding: $sp-1;
+    background: $surface-2;
+    border-radius: $r-md;
+    width: 100%;
+
+    button {
+        flex: 1;
+        min-height: 2.5rem;
+        padding: 0 $sp-4;
+        border-radius: calc(#{$r-md} - 4px);
+        color: $text-2;
+        font-weight: $fw-medium;
+        text-transform: capitalize;
+        transition: background $t-fast ease, color $t-fast ease, box-shadow $t-fast ease;
+
+        &:hover { color: $text; }
+        &.active { background: $surface; color: $primary; box-shadow: $shadow-sm; font-weight: $fw-bold; }
+    }
+
+    @media (min-width: $bp-md) { width: fit-content; }
 }
 
-@font-face{
-    src: url(fonts/play-fair/PlayfairDisplay-Regular.ttf);
-    font-family: playfair;
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    margin-bottom: $sp-4;
+
+    h3 { font-size: $fs-lg; }
 }
 
+.badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.5rem;
+    border-radius: $r-pill;
+    background: $accent;
+    color: $accent-ink;
+    font-size: $fs-xs;
+    font-weight: $fw-heavy;
+}
 
-body{
-    background-color: $bg-color3;
-    color: white;
-    font-family: playfair;
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: $scrim;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $t-base ease;
+    z-index: 40;
+
+    &.overlay--active { opacity: 1; pointer-events: auto; }
+}
+
+.image-fallback {
+    display: grid;
+    place-items: center;
+    padding: $sp-3;
+    background: linear-gradient(135deg, $indigo-900, $primary);
+    color: $text-inverse;
+    font-weight: $fw-bold;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.airline-logo-fallback {
+    display: inline-grid;
+    place-items: center;
+    background: $primary-soft;
+    color: $primary;
+    font-weight: $fw-heavy;
+    border-radius: $r-sm;
+}
+
+img.favorited,
+.favorited img,
+img[src*="favorite_icon"].favorited { filter: $f-danger; animation: pop 0.35s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

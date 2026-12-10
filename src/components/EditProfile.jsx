@@ -32,14 +32,23 @@ const EditProfile = function ({ onClose, pfp, name, handleSave }) {
     };
 
     const [selectedImg, setSelectedImg] = useState(pfp);
-    const [selectedFile, setSelectedFile] = useState(null);
+    const [imageError, setImageError] = useState("");
     const fileInputref = useRef(null);
 
     const handleImgChange = (e) => {
         const file = e.target.files[0];
 
         if(!file) return;
+        if (!file.type.startsWith("image/")) {
+            setImageError("Choose a valid image file.");
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            setImageError("The image must be smaller than 5MB.");
+            return;
+        }
 
+        setImageError("");
         const reader = new FileReader();
 
         reader.onload = () => {
@@ -48,7 +57,6 @@ const EditProfile = function ({ onClose, pfp, name, handleSave }) {
 
         reader.readAsDataURL(file);
 
-        setSelectedFile(file);
     };
 
 
@@ -65,8 +73,12 @@ const EditProfile = function ({ onClose, pfp, name, handleSave }) {
 
     const handleLogOut = async () => {
 
-        await supabase.auth.signOut();
-        navigate('/login')
+        if (!supabase) {
+            navigate('/login');
+            return;
+        }
+        const { error } = await supabase.auth.signOut();
+        if (!error) navigate('/login');
     }
    
 
@@ -126,6 +138,7 @@ const EditProfile = function ({ onClose, pfp, name, handleSave }) {
                                     </div>
                                     <h4>Change Photo</h4>
                                     <p>JPG, PNG, or WebP, Max 5MB.</p>
+                                    {imageError && <p className="error-message" role="alert">{imageError}</p>}
                                 </div>
 
 

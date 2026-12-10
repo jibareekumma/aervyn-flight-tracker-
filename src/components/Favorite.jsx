@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../css/Favorite.css";
 
 
-import FooterNavigation from "./FooterNavigation";
 import flightImage from "/photos/flight_booking_img.jpeg";
 import bookingIcon2 from "/icons/booking_icon2.png";
 import favoriteIcon from "/icons/favorite_icon.png"

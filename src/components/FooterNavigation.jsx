@@ -1,5 +1,4 @@
 import homeIcon from "/icons/home_icon.png"
-import searchIcon from "/icons/search_icon.png"
 import favoriteIcon from "/icons/favorite_icon.png"
 import profileIcon from "/icons/profile_icon 2.png"
 import bookingIcon2 from "/icons/booking_icon2.png"

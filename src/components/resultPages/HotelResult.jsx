@@ -2,7 +2,6 @@
 
 import favoriteIcon from "/icons/favorite_icon.png"
 import leftArrow from "/icons/left_arrow_icon.png"
-import rightArrow from "/icons/right_arr.png"
 import selectArrow from "/icons/select arrow.png"
 
 import homeIcon from "/icons/home_icon.png"

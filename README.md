@@ -1,69 +1,59 @@
-AERVYN
+# Aervyn
 
-A modern flight, hotel, and car rental booking platform built with React, Vite, and Django.
+Aervyn is a React-based flight and travel discovery frontend. It currently includes flight, hotel, and car result experiences, user-facing account screens, saved favourites, and profile views.
 
-**Live demo:** [aervyn.netlify.app](https://aervyn.netlify.app)
+The project is a **frontend application**. This repository work does not create a backend, API server, database schema, booking engine, or payment integration. Supabase is used by the browser client for authentication only where configured.
 
-## Overview
+## Technology
 
-Aervyn is a full-featured travel booking web app that lets users search and book flights, hotels, and car rentals in one place. 
-It's built to feel fast, responsive, and polished across mobile, tablets and desktops with real authentication, persistent user data, 
-and a design system built from scratch and in uniform.
+- React 19
+- Vite
+- React Router
+- SCSS source files and compiled CSS
+- Supabase JavaScript client for frontend authentication
 
-## Features
+## Getting started
 
-- **Authentication** — Email/password sign-up and login with Google and GitHub OAuth support
-- **Flight Search** — Browse and filter flights with detailed route, timing, and pricing info
-- **Hotel & Car Rentals** — Detailed views with mobile bottom-sheet and desktop modal patterns
-- **Favorites System** — Save flights, hotels, and cars with persistent state across sessions
-- **Profile Management** — Editable profile image and display name, centrally managed via context
-- **Fully Responsive** — Custom breakpoint system with smooth entrance animations, built mobile-first
-- **Protected Routing** — Auth-gated pages with React Router
+Requirements: Node.js 20.19+ or 22.12+ (required by the Vite version in the lockfile).
 
-## Tech Stack
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-| Layer | Technology |
-|---|---|
-| Frontend | React, Vite |
-| Styling | SCSS (BEM-style, variable-driven design tokens) |
-| Backend / Auth / DB | Django and Supabase |
-| Routing | React Router |
-| Deployment | Netlify |
-| Data | Static JSON (flights, hotels, cars) fetched at runtime |
+Set the following frontend environment variables in `.env.local`:
 
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-public-anon-key
+```
 
-## Getting Started
+Only the Supabase project URL and public anon/publishable key belong in a browser application. Never put a service-role key or other secret in a `VITE_` variable.
 
-### Prerequisites
+When these values are absent, the public landing page can still render, while authentication screens explain that Supabase configuration is required.
 
-- Node.js (v18+ recommended)
-- A Supabase project (for auth and data)
+## Available scripts
 
-## Deployment
+```bash
+npm run dev       # Start the local Vite development server
+npm run build     # Create a production build
+npm run preview   # Preview the production build
+npm run lint      # Run ESLint
+```
 
-This project is deployed on **Netlify**, connected directly to this GitHub repo for continuous deployment — every push to `main` triggers an automatic rebuild and redeploy.
+## Frontend structure
 
-Key deployment notes:
-- `public/_redirects` handles client-side routing so page refreshes on nested routes don't 404
-- Environment variables are set in Netlify's **Site settings → Environment variables**
-- Supabase redirect URLs are configured to match the live Netlify domain
+- `src/components/` — page and reusable UI components
+- `src/components/resultPages/` — flight, hotel, and car result/detail experiences
+- `src/context/` — authentication, favourites, and profile state
+- `src/css/` — page/component stylesheets and their SCSS sources
+- `src/data/` — local JSON data
+- `src/lib/` — frontend service clients
+- `public/` — static images, icons, and data assets
 
-## Roadmap
+## Current development boundaries
 
-- [ ] Responsive polish across all pages
-- [ ] Fix remaining icon filter and image loading edge cases
-- [ ] Complete OAuth flow (Google / GitHub)
-- [ ] Booking confirmation flow
-- [ ] Favorite Pages available
-- [ ] Deploy custom domain
-
-## Author
-
-Built by **Jibare** — self-taught developer and designer based in Port Harcourt, currently focused on software engineering and Smart contract development.
-
-- X (Twitter): https://x.com/devjibare?s=11
-- Portfolio: coming soon
-
-## License
-
-This project is for portfolio and learning purposes.
+- Booking cards and some discovery content are currently presentation/sample data; they should not be treated as completed live booking functionality.
+- OAuth providers must be enabled in the Supabase project and their redirect URLs configured before social sign-in can work.
+- Any future live flight, hotel, car, booking, or payment capability will require an explicitly chosen trusted service and integration. Those backend/service integrations are outside the scope of this frontend refactor.

@@ -1,638 +1,283 @@
+@use "variables" as *;
+@use "mixins" as *;
 
-
-
-
-$secondary-text: rgb(209, 209, 216);
-$bg-color1: rgba(10, 13, 20);
-$btn-color: rgb(210, 221, 230);
-$transix: 0.5s ease-in-out;
-$filter-white: brightness(0) invert(1);
-$btn-outline: 1px solid rgba(255, 255, 255, 0.3);
-$bg-color2: rgba(10, 13, 20, 0.55);
-$bg-color3: rgba(15, 38, 46);
-$bg-color4: rgba(44, 66, 76);
-$input-box: rgba(255,255,255,0.06);
-$bg-color-dsk: rgba(10, 14, 22);
-$teal-1: #0e6e73;
-$teal-2: #2dd8e3;
-$teal-gradient: linear-gradient(90deg, $teal-1, $teal-2);
-
-
-$font-xs:   clamp(1rem, 1.2vw, 1.2rem);
-$font-sm:   clamp(1.2rem, 1.4vw, 1.4rem);
-$font-md:   clamp(1.3rem, 1.5vw, 1.5rem);
-$font-lg:   clamp(1.5rem, 1.8vw, 1.8rem);
-$font-xl:   clamp(2rem, 2.5vw, 2.5rem);
-
-
-
-$entrance-animation: slideUp 0.6s 
-                    ease-out 0.2s forwards;
-
-
-$entrance-animation-right: slideRight 0.6s 
-                    ease-out 0.2s forwards;
-$opacity: 0;
-
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideRight {
-    from {
-        opacity: 0;
-        transform: translateX(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes logoEntrance {
-    from {
-        opacity: 0;
-        transform: translate(-50%, -50%) translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translate(-50%, -50%) translateY(0);
-    }
-}
-
-
-.highlight-text {
-    color: $teal-2;
-}
-
-
-.entry-page{
-    width: 100vw;
-    padding: 3rem 3rem;
-    position: relative;
-}
-
-.language-selector {
-    display: none;
-}
-
-.register-header{
-
-    width: 100%;
-    position: relative;
-    height: fit-content;
-
-    button{
-        width: 4rem;
-        height: 4rem;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background-color: $bg-color4;
-        border: none;
-        border-radius: 50%;
-        opacity: $opacity;
-        animation: $entrance-animation;
-
-        img{
-            filter: $filter-white;
-            width: 2rem;
-            height: 2rem;
-        }
-    }
-    
-  
-
-    .company-logo{
-        width: 13rem;
-        height: 5rem;
-        display: flex;
-        justify-content: center;
-        align-items: flex-end;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        opacity: $opacity;
-        animation: logoEntrance 0.6s ease-out 0.2s forwards;
-    }
-    
-}
-
- #register-main{
+#register-container-dskp {
+    min-height: 100vh;
     display: flex;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    gap: 3rem;
-    margin-top: 2rem;
-    opacity: $opacity;
-    animation: $entrance-animation;
+    background:
+        radial-gradient(70% 50% at 85% 0%, rgba($primary, 0.55), transparent 70%),
+        $indigo-950;
 
-    .header-main{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-        width: 100%;
-        opacity: $opacity;
-        animation: $entrance-animation;
-
-        .desktop-only {
-            display: none;
-        }
-
-        h4{
-            font-size: 2.5rem;
-            letter-spacing: 0.5px;
-            word-spacing: 1px;
-            color: white;
-        }
-        p{
-            letter-spacing: 0.5px;
-            word-spacing: 0.7px;
-            font-size: 1.5rem;
-            color: $secondary-text;
-            font-weight: 400;
-        }
-    }
+    @include md { align-items: center; justify-content: center; padding: $sp-8; }
 }
-form{
+
+.login-card-dskp {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
-}
 
-
-.form-inputs{
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    width: 100%;
-    opacity: $opacity;
-    animation: $entrance-animation;
-
-   .input-container{
-    width: 100%;
-    height: 4.5rem;
-    display: flex;
-    align-items: center;
-    background: $bg-color4;
-    border-radius: 15px;
-    overflow: hidden;
-    backdrop-filter: blur(30px);
-    border: none;
-    &:focus{
-    border: 1px solid rgba(66, 57, 117, 0.05);
-    }
-
-    .icon-box{
-        width: 55px;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        pointer-events: none;
-
-        img{
-            width: 18px;
-            opacity: 0.5;
-            filter: $filter-white;
-        }
-    }
-
-    input{
-        flex: 1;
-        height: 100%;
-        border: none;
-        outline: none;
-        background: transparent;
-        color: white;
-        font-size: 1.3rem;
-        padding-right: 16px;
-        
-        letter-spacing: 0.5px;
-        &::placeholder{
-            color: $secondary-text;
-        }
-        &:focus{
-            padding-left: 1.5rem;
-            background-color: transparent;
-        }
-    }
-}
-}
-
-.checkbox-container{
-    display: flex;
-    width: 100%;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    opacity: $opacity;
-    animation: $entrance-animation;
-
-    .remember-me {
-        display: flex;
+    @include md {
         flex-direction: row;
-        align-items: center;
-        gap: 0.6rem;
-
-        label {
-            font-size: 1.3rem;
-            letter-spacing: 0.5px;
-            color: $secondary-text;
-            cursor: pointer;
-        }
-    }
-
-    .checkbox-input{
-        width: 15px;
-        height: 15px;
-        background-color: $bg-color4;
-        cursor: pointer;
-    }
-
-    .forgot-password {
-        font-size: 1.2rem;
-        color: $teal-2;
-        text-decoration: none;
-        cursor: pointer;
-        white-space: nowrap;
-    }
-
-    p{
-        font-size: 1.3rem;
-        letter-spacing: 0.5px;
-        word-spacing: 1px;
-        color: $secondary-text;
-        a{
-            color: white;
-            text-decoration: none;
-        }
-    }
-}
-
-.register-btn{
-    
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 3.5rem;
-        color: white;
-        letter-spacing: 1px;
-        font-size: 1.5rem;
-        font-weight: 500;
-        background: $teal-gradient;
-        border: none;
-        border-radius: 20px;
-        opacity: $opacity;
-        animation: $entrance-animation;
-        transition: filter $transix;
-        &:hover{
-            cursor: pointer;
-            filter: brightness(1.1);
-        }
-        &:disabled{
-            filter: grayscale(0.4) brightness(0.8);
-        }
-}
-
-
-footer{
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    align-items: center;
-    margin-top: 2rem;
-    width: 100%;
-
-    p{
-        letter-spacing: 0.5px;
-        word-spacing: 1px;
-        color: $secondary-text;
-        font-size: 1.3rem;
-        opacity: $opacity;
-        animation: $entrance-animation;
-    }
-    
-    .footer-icon{
-        display: flex;
-        flex-direction: row;
-        gap: 2rem;
-        opacity: $opacity;
-        animation: $entrance-animation;
-
-        .items{
-            width: 4.5rem;
-            height: 4.5rem;
-            border: 1px solid $secondary-text;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 50%;
-            &:hover{
-                cursor: pointer;
-                background-color: $bg-color4;
-            }
-            img{
-                width: 3.5rem;
-                height: 3.5rem;
-                filter: $filter-white;
-            }
-            #github-item{
-                width: 0.5rem;
-                height: 0.5rem;
-            }
-        }
-
-        .social-btn {
-            width: 4.5rem;
-            height: 4.5rem;
-            border: 1px solid $secondary-text;
-            background: transparent;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 50%;
-            padding: 0;
-            transition: background-color $transix;
-
-            &:hover {
-                cursor: pointer;
-                background-color: $bg-color4;
-            }
-
-            img {
-                width: 1.8rem;
-                height: 1.8rem;
-            }
-
-            .social-label {
-                display: none;
-            }
-        }
-    }
-
-    .login-paragraph{
-        display: flex;
-        flex-direction: row;
-        gap: 2px;
-        a{
-            color: white;
-            cursor: pointer;
-        }
-    }
-}
-
-.image-container-dskp{
-    display: none;
-}
-
-
-.header-main {
-    h4 { font-size: $font-xl; }
-    p  { font-size: $font-md; }
-}
-
-.form-inputs .input-container input {
-    font-size: $font-sm;
-}
-
-.checkbox-container p { font-size: $font-sm; }
-
-footer p { font-size: $font-sm; }
-
-
-
-.error-message{
-    color: red;
-    font-style: italic;
-}
-
-
-
-
-
-@media (min-width:768px) {
-
-    #register-container-dskp{
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100vw;
-        min-height: 100vh;
-        padding: 3rem;
-        background-color: $bg-color-dsk;
-    }
-
-    .login-card-dskp {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        max-width: 90rem;
-        border-radius: 24px;
+        max-width: 70rem;
+        min-height: 40rem;
+        border-radius: $r-xl;
         overflow: hidden;
-        background-color: $bg-color3;
+        box-shadow: $shadow-lg;
+        animation: rise 0.6s $ease both;
     }
+}
 
-    .image-container-dskp{
+.image-container-dskp {
+    display: none;
+
+    @include md {
         display: flex;
         position: relative;
         width: 50%;
-        min-height: 42rem;
         background-size: cover;
         background-position: center;
-        background-repeat: no-repeat;
-
-        .dskp-overlay {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 3rem;
-            background: linear-gradient(180deg, rgba(10,14,22,0.35) 0%, rgba(10,14,22,0.1) 40%, rgba(10,14,22,0.55) 100%);
-            opacity: $opacity;
-            animation: $entrance-animation-right;
-        }
-
-        .dskp-logo {
-            width: 11rem;
-            height: auto;
-        }
-
-        .dskp-welcome-text {
-            h4 {
-                font-size: 2.2rem;
-                font-weight: 700;
-                color: white;
-            }
-            p {
-                font-size: 1.3rem;
-                color: $secondary-text;
-                margin-top: 0.3rem;
-            }
-        }
-
-        .dskp-badge {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 0.8rem;
-
-            .badge-icon {
-                width: 2.6rem;
-                height: 2.6rem;
-                flex-shrink: 0;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                border-radius: 50%;
-                background: rgba(45, 216, 227, 0.15);
-                font-size: 1.2rem;
-            }
-
-            .badge-text p {
-                font-size: 1rem;
-                color: $secondary-text;
-                line-height: 1.3;
-            }
-        }
+        background-color: $indigo-900;
     }
 
-    .language-selector {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 0.5rem;
-        position: absolute;
-        top: 2rem;
-        right: 2rem;
-        padding: 0.6rem 1.2rem;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 999px;
-        color: white;
-        font-size: 1.2rem;
-        opacity: $opacity;
-        animation: $entrance-animation;
-
-        .lang-globe {
-            font-size: 1.1rem;
-        }
-
-        .lang-caret {
-            color: $secondary-text;
-            font-size: 1rem;
-        }
-    }
-
-    #register-container{
-        width: 50%;
-        margin-top: 0;
-        margin-bottom: 0;
-        border-radius: 0;
-        margin-right: 0;
-        background-color: $bg-color3;
-        padding: 4rem;
+    .dskp-overlay {
+        width: 100%;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-between;
+        gap: $sp-8;
+        padding: $sp-10;
+        background: linear-gradient(160deg, rgba($indigo-950, 0.9), rgba($indigo-900, 0.6) 60%, rgba($primary, 0.5));
     }
 
-    .register-header{
+    .dskp-logo { height: 2.4rem; width: auto; align-self: flex-start; object-fit: contain; }
 
-        button{
-            display: none;
-        }
-        .company-logo{
-            display: none;
-        }
+    .dskp-welcome-text {
+        h4 { font-size: $fs-3xl; font-weight: $fw-heavy; letter-spacing: -0.03em; color: $text-inverse; }
+        .highlight-text { box-shadow: inset 0 -0.16em 0 rgba($accent, 0.7); }
+        p { margin-top: $sp-2; color: $text-inverse-2; font-size: $fs-lg; }
     }
 
-     #register-main{
-        align-items: flex-start;
-        margin-top: 0;
-        gap: 2rem;
+    .dskp-badge {
+        display: flex;
+        align-items: center;
+        gap: $sp-3;
+        padding: $sp-4;
+        border: 1px solid $line-inverse;
+        border-radius: $r-lg;
+        background: rgba($indigo-950, 0.5);
+        backdrop-filter: blur(10px);
+        color: $text-inverse;
 
-        .header-main {
-            align-items: flex-start;
-            text-align: left;
-
-            .mobile-only {
-                display: none;
-            }
-
-            .desktop-only {
-                display: block;
-            }
+        .badge-icon {
+            display: grid;
+            place-items: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: $accent;
+            color: $accent-ink;
+            animation: drift 1.8s ease-in-out infinite alternate;
         }
-    }
 
-    form {
-        gap: 2rem;
+        .badge-text p { font-size: $fs-sm; &:first-child { font-weight: $fw-bold; } &:last-child { color: $text-inverse-2; } }
     }
 }
 
+.entry-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 
-button:disabled{
-    cursor: not-allowed;
+    @include md { width: 50%; flex: none; background: $surface; padding: $sp-8 $sp-10; }
 }
 
-input:disabled{
-    cursor: not-allowed;
+.language-selector {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+    margin: $sp-4 $sp-4 0;
+    padding: 0.35rem 0.8rem;
+    border-radius: $r-pill;
+    background: rgba(255, 255, 255, 0.1);
+    color: $text-inverse-2;
+    font-size: $fs-sm;
+    cursor: pointer;
+
+    @include md { margin: 0; background: $surface-2; color: $text-2; }
 }
 
+.register-header {
+    padding: $sp-4;
 
+    @include md { padding: $sp-4 0; }
+
+    > div { display: flex; align-items: center; justify-content: space-between; }
+
+    button {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: $r-md;
+        background: rgba(255, 255, 255, 0.1);
+        transition: background $t-fast ease, transform $t-fast ease;
+
+        img { width: 1.1rem; height: 1.1rem; object-fit: contain; filter: $f-on-dark; }
+        &:hover { background: rgba(255, 255, 255, 0.2); transform: translateX(-2px); }
+
+        @include md { background: $surface-2; img { filter: $f-ink; } &:hover { background: $primary-soft; } }
+    }
+
+    .company-logo { height: 1.9rem; width: auto; object-fit: contain; @include md { display: none; } }
+}
+
+#register-main {
+    padding: $sp-6 $sp-5 $sp-2;
+    background: $surface;
+    border-radius: $r-xl $r-xl 0 0;
+    margin-top: $sp-2;
+
+    @include md { padding: $sp-4 0 0; margin: 0; border-radius: 0; flex: 1; }
+
+    .header-main {
+        margin-bottom: $sp-5;
+
+        h4 { font-size: $fs-2xl; letter-spacing: -0.02em; color: $text; }
+        p { margin-top: $sp-1; color: $text-2; }
+        .highlight-text { box-shadow: inset 0 -0.16em 0 rgba($accent, 0.9); }
+    }
+
+    .mobile-only { @include md { display: none; } }
+    .desktop-only { display: none; @include md { display: block; } }
+
+    h4.desktop-only { @include md { font-size: $fs-3xl; } }
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-4;
+
+    .form-inputs { display: flex; flex-direction: column; gap: $sp-3; }
+}
+
+.error-message,
+.success-message {
+    padding: $sp-3 $sp-4;
+    border-radius: $r-md;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    animation: rise 0.3s $ease both;
+}
+
+.error-message { background: $danger-soft; color: $danger-ink; border: 1px solid rgba($danger, 0.3); }
+.success-message { background: $success-soft; color: $success-ink; border: 1px solid rgba($success, 0.3); }
 
 .input-container {
-    position: relative;
     display: flex;
     align-items: center;
+    gap: $sp-2;
+    height: 3.4rem;
+    padding: 0 $sp-3;
+    border: 1.5px solid $border;
+    border-radius: $r-md;
+    background: $bg;
+    transition: border-color $t-fast ease, box-shadow $t-fast ease, background $t-fast ease;
+
+    &:focus-within { border-color: $primary; background: $surface; box-shadow: $ring; }
+
+    .icon-box img { width: 1.2rem; height: 1.2rem; object-fit: contain; filter: $f-muted; transition: filter $t-fast ease; }
+    &:focus-within .icon-box img { filter: $f-primary; }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        border: 0;
+        background: transparent;
+        font-size: $fs-md;
+        color: $text;
+
+        &::placeholder { color: $text-3; }
+    }
+
+    .toggle-password-btn {
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        &:hover { background: $primary-soft; }
+    }
+
+    .password-sensitive { width: 1.2rem; height: 1.2rem; object-fit: contain; filter: $f-muted; }
 }
 
-.toggle-password-btn {
-    position: absolute;
-    right: 10px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    padding: 0;
-    line-height: 1;
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $sp-3;
+    font-size: $fs-sm;
+    color: $text-2;
+
+    .remember-me { display: flex; align-items: center; gap: $sp-2; }
+    .checkbox-input { width: 1.1rem; height: 1.1rem; accent-color: $primary; cursor: pointer; }
+    p a { font-weight: $fw-bold; }
+
+    .forgot-password { color: $primary; font-weight: $fw-bold; &:hover { text-decoration: underline; } }
 }
 
-.password-sensitive{
-    min-width: 25px;
-    height: 25px;
-    filter: $filter-white;
-}
+.register-btn { @include btn-primary; width: 100%; min-height: 3.4rem; font-size: $fs-lg; }
 
+.entry-page footer {
+    padding: $sp-5 $sp-5 calc(#{$sp-6} + env(safe-area-inset-bottom, 0px));
+    background: $surface;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-4;
 
+    @include md { padding: $sp-5 0 0; flex: none; }
 
-#mail-input{
-    margin-bottom: 1.5rem;
-}
+    > p {
+        display: flex;
+        align-items: center;
+        gap: $sp-3;
+        color: $text-3;
+        font-size: $fs-sm;
 
-#password-input{
-    margin-bottom: 1.5rem;
-}
+        &::before, &::after { content: ""; flex: 1; height: 1px; background: $border; }
+    }
 
-.checkbox-container{
-    margin-bottom: 1.5rem;
-}
+    .footer-icon { display: grid; grid-template-columns: repeat(3, 1fr); gap: $sp-2; }
 
-.login-btn{
-    margin-bottom: 1rem;
+    .social-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: $sp-2;
+        height: 3rem;
+        border: 1.5px solid $border;
+        border-radius: $r-md;
+        background: $surface;
+        font-weight: $fw-medium;
+        transition: border-color $t-fast ease, background $t-fast ease, transform $t-fast ease;
+
+        img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+        .social-label { display: none; @include md { display: inline; font-size: $fs-sm; } }
+
+        &:hover { border-color: $primary; background: $primary-soft; transform: translateY(-2px); }
+        &:disabled { opacity: 0.55; transform: none; }
+    }
+
+    .login-paragraph {
+        text-align: center;
+        font-size: $fs-sm;
+        color: $text-2;
+
+        a { margin-left: $sp-1; font-weight: $fw-bold; cursor: pointer; &:hover { text-decoration: underline; } }
+    }
 }

@@ -1,199 +1,175 @@
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(13, 31, 35, 0.75);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  z-index: 1;
-}
-.overlay:hover {
-  cursor: pointer;
-}
-
-.overlay--active {
-  opacity: 1;
-  pointer-events: all;
-}
-
 .profile-edit-window {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -48%);
-  z-index: 2;
-  width: min(90%, 420px);
-  background: rgb(18, 31, 39);
-  border-radius: 10px;
-  padding: 1.5rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-  transition-delay: 0.05s;
+  inset: auto 0 0 0;
+  max-height: 92vh;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  padding: 1.25rem;
+  border-radius: 28px 28px 0 0;
+  background: #FFFFFF;
+  box-shadow: 0 24px 60px rgba(14, 16, 51, 0.28);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s;
+  z-index: 50;
 }
-.profile-edit-window--active {
-  opacity: 1;
-  pointer-events: all;
-  transform: translate(-50%, -50%);
+.profile-edit-window.profile-edit-window--active {
+  transform: none;
+  visibility: visible;
 }
-
-.edit-header {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: flex-end;
-}
-.edit-header .icon-container {
-  width: 3rem;
-  height: 3rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: rgb(44, 66, 76);
-  border-radius: 50%;
-}
-.edit-header .icon-container:hover {
-  cursor: pointer;
-  background-color: rgb(141, 154, 160);
-}
-.edit-header .icon-container img {
-  filter: brightness(0) invert(1) saturate(0.1) brightness(0.85);
-  width: 2rem;
-  height: 2rem;
-}
-.edit-header h4 {
-  font-size: 1.5rem;
-  letter-spacing: 1px;
-  font-weight: 550;
-  word-spacing: 1px;
-}
-
-.edit-container {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-.edit-container .edit-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.edit-container .edit-form h5 {
-  font-size: 1.3rem;
-  letter-spacing: 0.5px;
-  font-weight: 450;
-}
-.edit-container .edit-form input {
-  height: 4rem;
-  padding-left: 1rem;
-  margin-left: 0.5rem;
-  background-color: inherit;
-  color: white;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  word-spacing: 1px;
-  border: 0.5px groove rgb(180, 190, 200);
-  border-radius: 5px;
-}
-.edit-container .edit-form p {
-  letter-spacing: 0.5px;
-  color: rgb(180, 190, 200);
-  font-size: 1.2rem;
-}
-.edit-container .edit-btn {
-  width: auto;
-  height: 4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  background-color: rgb(80, 180, 200);
-  letter-spacing: 0.5px;
-  font-size: 1.3rem;
-  border: none;
-  border-radius: 5px;
-}
-.edit-container .edit-btn:hover {
-  background-color: rgba(80, 180, 200, 0.12);
-  cursor: pointer;
-}
-
-.log-out-btn {
-  width: auto;
-  height: 4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  color: red;
-  background-color: rgb(44, 66, 76);
-  letter-spacing: 0.5px;
-  font-size: 1.3rem;
-  border: none;
-  border-radius: 5px;
-}
-.log-out-btn img {
-  filter: brightness(0) saturate(100%) invert(13%) sepia(94%) saturate(6000%) hue-rotate(357deg) brightness(95%) contrast(105%);
-}
-.log-out-btn:hover {
-  background-color: rgba(80, 180, 200, 0.12);
-  cursor: pointer;
-}
-
-@media (max-width: 768px) {
+@media (min-width: 768px) {
   .profile-edit-window {
-    top: auto;
-    left: 0;
-    bottom: 0;
-    transform: translateY(100%);
-    width: 100%;
-    max-width: 100%;
-    border-radius: 16px 16px 0 0;
-    padding: 1.25rem;
-    gap: 1.75rem;
+    inset: 50% auto auto 50%;
+    width: min(30rem, 92vw);
+    border-radius: 28px;
+    transform: translate(-50%, -46%) scale(0.97);
+    opacity: 0;
   }
-  .profile-edit-window--active {
-    transform: translateY(0);
+  .profile-edit-window.profile-edit-window--active {
+    transform: translate(-50%, -50%);
+    opacity: 1;
   }
-  .edit-header .icon-container {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-  .edit-header .icon-container img {
-    width: 1.6rem;
-    height: 1.6rem;
-  }
-  .edit-header h4 {
-    font-size: 1.2rem;
-  }
-  .edit-container {
-    gap: 2rem;
-  }
-  .edit-container .edit-form {
-    gap: 0.75rem;
-  }
-  .edit-container .edit-form h5 {
-    font-size: 1.1rem;
-  }
-  .edit-container .edit-form input {
-    height: 3.2rem;
-    padding-left: 0.8rem;
-    margin-left: 0;
-  }
-  .edit-container .edit-form p {
-    font-size: 1rem;
-  }
-  .edit-container .edit-btn {
-    height: 3.4rem;
-    font-size: 1.1rem;
-  }
-  .log-out-btn {
-    height: 3.4rem;
-    font-size: 1.1rem;
-  }
-}/*# sourceMappingURL=EditProfile.css.map */
+}
+.profile-edit-window .edit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.profile-edit-window .edit-header h4 {
+  font-size: 1.375rem;
+}
+.profile-edit-window .edit-header .icon-container {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #DDE0F3;
+  border-radius: 14px;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.profile-edit-window .edit-header .icon-container img {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
+}
+.profile-edit-window .edit-header .icon-container img.favorited {
+  filter: brightness(0) saturate(100%) invert(47%) sepia(9%) saturate(5623%) hue-rotate(301deg) brightness(88%) contrast(106%);
+}
+.profile-edit-window .edit-header .icon-container:hover {
+  background: #E9EBFF;
+  border-color: #3B42E6;
+}
+.profile-edit-window .edit-header .icon-container:active {
+  transform: scale(0.94);
+}
+.profile-edit-window .edit-container {
+  display: grid;
+  gap: 1.25rem;
+}
+.profile-edit-window .profile-details {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+.profile-edit-window .profile-details h4 {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+.profile-edit-window .profile-details p {
+  font-size: 0.875rem;
+  color: #7C81A8;
+}
+.profile-edit-window .profile-details .profile-avatar > img {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 3px #3B42E6;
+}
+.profile-edit-window .edit-form {
+  display: grid;
+  gap: 0.5rem;
+}
+.profile-edit-window .edit-form h5 {
+  font-size: 0.875rem;
+  color: #4E5380;
+}
+.profile-edit-window .edit-form p {
+  font-size: 0.75rem;
+  color: #7C81A8;
+}
+.profile-edit-window .edit-form input {
+  height: 3.25rem;
+  padding: 0 1rem;
+  border: 1.5px solid #DDE0F3;
+  border-radius: 14px;
+  background: #F4F5FC;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.profile-edit-window .edit-form input:focus {
+  border-color: #3B42E6;
+  box-shadow: 0 0 0 3px rgba(59, 66, 230, 0.28);
+  background: #FFFFFF;
+}
+.profile-edit-window .edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 14px;
+  background: #3B42E6;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.profile-edit-window .edit-btn:hover {
+  background: #2F36CC;
+  box-shadow: 0 10px 28px rgba(22, 26, 74, 0.1);
+}
+.profile-edit-window .edit-btn:active {
+  transform: scale(0.98);
+}
+.profile-edit-window .edit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.profile-edit-window .edit-btn {
+  width: 100%;
+  min-height: 3.25rem;
+}
+.profile-edit-window .log-out-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.75rem;
+  border-radius: 14px;
+  color: #E5395B;
+  font-weight: 700;
+  transition: background 0.18s ease;
+}
+.profile-edit-window .log-out-btn img {
+  width: 1.1rem;
+  height: 1.1rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(47%) sepia(9%) saturate(5623%) hue-rotate(301deg) brightness(88%) contrast(106%);
+}
+.profile-edit-window .log-out-btn:hover {
+  background: #FDE4E9;
+}
+.profile-edit-window .error-message {
+  margin-top: 0.5rem;
+}
+
+/*# sourceMappingURL=EditProfile.css.map */

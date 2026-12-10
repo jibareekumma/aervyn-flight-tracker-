@@ -1,656 +1,133 @@
-
-
-$secondary-text: rgb(180, 190, 200);
-$bg-color1: rgba(10, 13, 20);
-$btn-color: rgb(210, 221, 230);
-$transix: 0.35s ease;
-$transix-fast: 0.2s ease;
-
-$filter-white: brightness(0) invert(1) saturate(0.1) brightness(0.85);
-$filter-white-lighter: brightness(0) saturate(100%) invert(67%) sepia(8%) saturate(293%) hue-rotate(155deg) brightness(92%) contrast(88%);
-$filter-blue: brightness(0) saturate(100%) invert(25%) sepia(95%) saturate(3000%) hue-rotate(200deg) brightness(100%) contrast(100%);
-
-$bg-color2: rgba(10, 13, 20, 0.55);
-$bg-color3: rgba(15, 38, 46);
-$bg-color4: rgba(44, 66, 76);
-$bg-color5: rgb(141, 154, 160);
-$input-box: rgba(255, 255, 255, 0.06);
-$bg-color-dsk: rgba(18, 31, 39);
-$accent: rgba(80, 180, 200);
-$accent-dim: rgba(80, 180, 200, 0.12);
-$card-hover: rgba(55, 82, 94);
-$border-subtle: rgba(255, 255, 255, 0.07);
+@use "variables" as *;
+@use "mixins" as *;
 
 .favorites-page {
-  max-width: 480px;
-  
-  background: $bg-color3;
-  min-height: 100vh;
-  padding: 0 1rem 7rem 1rem;
-  
-  position: relative;
+    @include page-shell;
 
-  @media (min-width: 768px) {
-    max-width: 1024px;
-    padding: 0 40px 40px 40px;
-    background: $bg-color3;
-    min-height: 100vh;
-    display: block;
-    margin-left: 88px;
-  }
+    .favorites-header {
+        display: flex;
+        align-items: center;
+        gap: $sp-3;
+        margin-bottom: $sp-5;
 
-  // ===== HEADER =====
-  .favorites-header {
-
-    width: 100%;
-    margin-left: 0;
-    display: flex;
-    justify-content: flex-start;
-    gap: 1rem;
-    align-items: flex-end;
-    margin-bottom: 2rem;
-
-    @media (min-width: 768px) {
-      padding: 32px 0 24px 0;
-      border-bottom: none;
-      display: flex;
-      align-items: baseline;
-      gap: 24px;
+        img { width: 2rem; height: 2rem; filter: $f-danger; object-fit: contain; }
+        .page-title { font-size: $fs-2xl; letter-spacing: -0.02em; }
     }
 
-    .page-title {
-      font-size: 1.8rem;
-      font-weight: 550;
-      color: white;
-      letter-spacing: 1px;
+    .filter-tabs { margin-bottom: $sp-6; }
 
-      @media (min-width: 768px) {
-        font-size: 22px;
-        font-weight: 500;
-        color: white;
-      }
+    .favorite-section { max-width: 56rem; margin-bottom: $sp-8; }
+
+    .favorites-empty {
+        display: grid;
+        justify-items: center;
+        gap: $sp-2;
+        max-width: 56rem;
+        padding: $sp-10 $sp-5;
+        border: 2px dashed $border-strong;
+        border-radius: $r-xl;
+        text-align: center;
+        color: $text-2;
+        animation: rise 0.5s $ease both;
+
+        img { width: 3rem; height: 3rem; filter: $f-danger; object-fit: contain; }
+        h3 { margin-top: $sp-2; color: $text; }
+        p { max-width: 24rem; }
     }
 
-    img{
-        width: 2.5rem;
-        height: 2.5rem;
-        filter: $filter-white;
+    .favorite-section .favorites-empty { padding: $sp-6; }
 
-        @media (min-width: 768px) {
-          width: 2rem;
-          height: 2rem;
-        }
-    }
-  }
-
-  // ===== FILTER TABS =====
-  .filter-tabs {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-   justify-content: space-between;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    height: 5rem;
-    padding: 0 1rem;
-    margin-bottom: 1rem;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-    @media (min-width: 768px) {
-      width: fit-content;
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      height: 3.5rem;
-      gap: 4px;
-      padding: 0 6px;
-      background: $bg-color4;
-      border-radius: 999px;
-      border: 0.5px groove $secondary-text;
-    }
-
-    button {
-      flex: 0 0 auto;
-      background: transparent;
-      border: none;
-      height: auto;
-      border-radius: 10px;
-      font-size: 14px;
-      width: 20%;
-      font-weight: 500;
-      color: white;
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-     letter-spacing: 1px;
-
-      &:hover {
-        background: $bg-color5;
-        color: white;
-      }
-
-      &.active {
-        background: $bg-color2;
-        color: #ffffff;
-        box-shadow: 0 2px 8px rgba(11, 11, 26, 0.12);
-        letter-spacing: 0.5px;
-      }
-
-      @media (min-width: 768px) {
-        width: auto;
-        font-size: 14px;
-        padding: 10px 20px;
-        border-radius: 999px;
-      }
-    }
-  }
-
-  // ===== FAVORITE SECTION =====
-  .favorite-section {
-    margin-top: 24px;
-
-    @media (min-width: 768px) {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 24px;
-
-      &:first-of-type {
-        grid-template-columns: 1fr 1fr 1fr;
-      }
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      grid-column: 1 / -1;
-    
-
-      h3 {
-        font-size: 1.5rem;
-        font-weight: 550;
-        color: white;
-        letter-spacing: 0.5px;
-
-        @media (min-width: 768px) {
-          font-size: 20px;
-        }
-      }
-
-      .badge {
-        background: $bg-color5;
-        color: #1a1a2e;
-        font-size: 13px;
-        font-weight: 600;
-        padding: 2px 10px;
-        border-radius: 100px;
-        line-height: 1.6;
-
-        @media (min-width: 768px) {
-          font-size: 14px;
-          padding: 2px 14px;
-        }
-      }
-
-      .view-all {
-        margin-left: auto;
-        font-size: 1.2rem;
-        color: white;
-        text-decoration: none;
-        font-weight: 500;
-
-        @media (min-width: 768px) {
-          font-size: 14px;
-        }
-
-        &:hover {
-          text-decoration: underline;
-          color: $secondary-text;
-        }
-      }
-    }
-
-    // ===== FAVORITE CARD =====
     .favorite-card {
-      background: $bg-color4;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      border: none;
-      transition: box-shadow 0.2s;
-
-      @media (min-width: 768px) {
-        margin-bottom: 0;
-        border-radius: 15px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      }
-
-      &:hover {
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-        cursor: pointer;
-      }
-
-      .card-image {
-        width: 100%;
-        height: 140px;
+        display: grid;
+        grid-template-columns: 1fr;
         overflow: hidden;
+        margin-bottom: $sp-4;
+        border: 1px solid $border;
+        border-radius: $r-lg;
+        background: $surface;
+        box-shadow: $shadow-sm;
+        animation: rise 0.5s $ease both;
+        transition: transform $t-base $ease, box-shadow $t-base $ease;
 
-        @media (min-width: 768px) {
-          height: 160px;
-        }
+        &:hover { transform: translateY(-3px); box-shadow: $shadow-md; }
 
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-      }
-
-      .card-content {
-        padding: 14px 16px 16px 16px;
-        
-
-        @media (min-width: 768px) {
-          padding: 18px 20px 20px 20px;
-        }
-
-        .card-header {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-          margin-bottom: 8px;
-
-          @media (min-width: 768px) {
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
-          }
-
-          h4 {
-            font-size: 15px;
-            font-weight: 550;
-            color: $secondary-text;
-            letter-spacing: 0.5px;
-
-            @media (min-width: 768px) {
-              font-size: 17px;
-            }
-          }
-
-          .flight-class {
-            font-size: 12px;
-            font-weight: 500;
-            color: white;
-            background: $accent;
-            padding: 2px 10px;
-            border-radius: 10px;
-            display: inline-block;
-            align-self: flex-start;
-            letter-spacing: 1px;
-
-            @media (min-width: 768px) {
-              font-size: 13px;
-            }
-          }
-
-          .rating {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-
-            @media (min-width: 768px) {
-              gap: 8px;
-            }
-
-            .stars {
-              color: #f5a623;
-              font-size: 13px;
-              letter-spacing: 3px;
-
-              @media (min-width: 768px) {
-                font-size: 14px;
-              }
-            }
-
-            .rating-number {
-              font-size: 14px;
-              font-weight: 700;
-              color: white;
-
-              @media (min-width: 768px) {
-                font-size: 15px;
-              }
-            }
-
-            .rating-label {
-              font-size: 12px;
-              color: $secondary-text;
-              font-weight: 550;
-              letter-spacing: 0.5px;
-
-              @media (min-width: 768px) {
-                font-size: 13px;
-              }
-            }
-          }
-
-          .car-type {
-            font-size: 12px;
-            font-weight: 550;
-            color: white;
-            background: $accent;
-            padding: 2px 10px;
-            border-radius: 100px;
-            display: inline-block;
-            align-self: flex-start;
-            letter-spacing: 0.5px;
-          }
-        }
-
-        .location {
-          font-size: 1.5rem;
-          color: $secondary-text;
-          margin-bottom: 8px;
-          letter-spacing: 0.5px;
-
-          @media (min-width: 768px) {
-            font-size: 14px;
-          }
-        }
-
-        .car-specs {
-          display: flex;
-          gap: 12px;
-          margin-bottom: 8px;
-          font-size: 13px;
-          color: white;
-        
-
-          @media (min-width: 768px) {
-            font-size: 14px;
-          }
-
-          span {
-            background: $accent;
-            padding: 2px 10px;
-            border-radius: 10px;
-            letter-spacing: 0.5px;
-          }
-        }
-
- 
-        .route-details {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          margin: 8px 0 10px 0;
-          padding: 8px 0;
-          
-
-          @media (min-width: 768px) {
-            margin: 10px 0 12px 0;
-          }
-
-          .origin,
-          .destination {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            
-
-            .code {
-              font-size: 16px;
-              font-weight: 550;
-              color: white;
-
-              @media (min-width: 768px) {
-                font-size: 18px;
-              }
-            }
-
-            .time {
-              font-size: 1.4rem;
-              font-weight: 550;
-              color: $secondary-text;
-
-              @media (min-width: 768px) {
-                font-size: 15px;
-              }
-            }
-
-            .date {
-              font-size: 1.6rem;
-              color: white;
-              margin-top: 2px;
-              letter-spacing: 0.5px;
-
-              @media (min-width: 768px) {
-                font-size: 13px;
-              }
-            }
-          }
-
-          .route-line {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex: 1;
-            padding: 0 8px;
-
-            .duration {
-              font-size: 13px;
-              font-weight: 550;
-              color: $secondary-text;
-              letter-spacing: 0.5px;
-            }
-
-            .stops {
-              font-size: 1.3rem;
-              letter-spacing: 0.5px;
-              color: white;
-              background: $accent;
-              padding: 2px 8px;
-              border-radius: 100px;
-              margin-top: 2px;
-
-              @media (min-width: 768px) {
-                font-size: 12px;
-              }
-            }
-          }
-        }
-
-        .card-footer {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-top: 10px;
-
-          @media (min-width: 768px) {
-            margin-top: 14px;
-          }
-
-          .pricing {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 4px;
-           
-
-            .price {
-              font-size: 18px;
-              font-weight: 550;
-              color: white;
-              letter-spacing: 0.5px;
-
-              @media (min-width: 768px) {
-                font-size: 20px;
-              }
-            }
-
-           
-            .per-person,
-            .per-night,
-            .per-day {
-              font-size: 1.3rem;
-              color: $secondary-text;
-              font-weight: 500;
-              letter-spacing: 0.5px;
-
-              @media (min-width: 768px) {
-                font-size: 13px;
-              }
-            }
-
-            .original-price {
-              font-size: 13px;
-              color: $secondary-text;
-              text-decoration: line-through;
-              margin-left: 4px;
-
-              @media (min-width: 768px) {
-                font-size: 14px;
-              }
-            }
-          }
-
-          .view-details {
-            font-size: 13px;
-            font-weight: 500;
-            color: white;
-            letter-spacing: 0.5px;
-            text-decoration: none;
-            padding: 6px 12px;
-            border-radius: 100px;
-            background: $accent;
-            transition: background 0.2s;
-
-            @media (min-width: 768px) {
-              font-size: 14px;
-              padding: 6px 16px;
-            }
-
-            &:hover {
-              background: #e0e4ed;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  // ===== FOOTER =====
-  .favorites-footer {
-    margin-top: 32px;
-    padding-top: 24px;
-    
-    text-align: center;
-
-
-    @media (min-width: 768px) {
-      margin-top: 48px;
-      padding-top: 32px;
+        @include md { grid-template-columns: 14rem 1fr; }
     }
 
-    p {
-      font-size: 1.3rem;
-      color: $secondary-text;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
+    .card-image {
+        height: 9.5rem;
+        background: $surface-2;
 
-      @media (min-width: 768px) {
-        font-size: 14px;
-      }
+        @include md { height: auto; min-height: 11rem; }
+
+        img,
+        .image-fallback { width: 100%; height: 100%; object-fit: cover; }
     }
 
-    .logout {
-      font-size: 14px;
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      padding: 8px 24px;
-      border: 0.5px groove $secondary-text;
-      border-radius: 10px;
-      display: inline-block;
-      transition: all 0.2s;
+    .card-content { padding: $sp-4; min-width: 0; display: flex; flex-direction: column; }
 
-      &:hover {
-        background: $bg-color4;
-        color: black;
-        border-color: #0b0b1a;
-      }
-    }
-  }
-}
+    .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $sp-2;
 
- #flight-price{
-    font-size: 1.8rem;
-
-    @media (min-width: 768px) {
-      font-size: 20px;
-    }
- }
-
-
- .favorites-empty {
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.favorites-empty img {
-    width: 48px;
-    opacity: 0.3;
-    margin-bottom: 12px;
-}
-
-.remove-favorite-icon {
-    width: 20px;
-    cursor: pointer;
-    margin-left: auto;
-}
-
-// ===== BOTTOM NAV (fixed to viewport, mobile only) =====
-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background-color: $bg-color4;
-    padding: 1.2rem 0 calc(1.2rem + env(safe-area-inset-bottom, 0)) 0;
-    z-index: 100;
-
-    @media (min-width: 768px) {
-        display: none;
+        h4 { flex: 1; min-width: 0; font-size: $fs-lg; @include truncate; }
+        .flight-class,
+        .car-type { @include pill; order: 2; }
+        .remove-favorite-icon { order: 3; width: 1.5rem; height: 1.5rem; object-fit: contain; cursor: pointer; transition: transform $t-fast ease; &:hover { transform: scale(1.2); } }
     }
 
-    .nav-container {
+    .rating {
+        order: 4;
+        display: flex;
+        align-items: center;
+        gap: $sp-2;
+        width: 100%;
+
+        .stars { color: $warning; letter-spacing: 1px; }
+        .rating-number { padding: 0.1rem 0.5rem; border-radius: $r-sm; background: $primary; color: $text-inverse; font-weight: $fw-bold; font-size: $fs-sm; }
+        .rating-label { font-size: $fs-sm; color: $text-2; }
+    }
+
+    .location { margin-top: $sp-2; font-size: $fs-sm; color: $text-2; }
+
+    .route-details { @include route-block; }
+
+    .car-specs {
+        display: flex;
+        gap: $sp-2;
+        margin-top: $sp-3;
+
+        span { @include pill($surface-2, $text-2); }
+    }
+
+    .card-footer {
+        margin-top: auto;
+        padding-top: $sp-3;
+        display: flex;
+        align-items: baseline;
+        gap: $sp-1;
+
+        .price { font-size: $fs-xl; font-weight: $fw-heavy; letter-spacing: -0.02em; }
+        .per-person,
+        .per-night,
+        .per-day { font-size: $fs-sm; color: $text-3; }
+        .pricing { display: flex; align-items: baseline; gap: $sp-1; }
+    }
+
+    .favorites-footer {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 0.4rem;
-        cursor: pointer;
+        align-items: flex-start;
+        gap: $sp-3;
+        max-width: 56rem;
+        padding: $sp-5;
+        border-radius: $r-lg;
+        background: $indigo-900;
+        color: $text-inverse-2;
+        font-size: $fs-sm;
 
-        img {
-            width: 2.2rem;
-            height: 2.2rem;
-            filter: $filter-white;
-        }
-
-        p {
-            font-size: 1.1rem;
-            color: $secondary-text;
-            letter-spacing: 0.5px;
-        }
+        .logout { color: $accent; font-weight: $fw-bold; &:hover { text-decoration: underline; } }
     }
 }

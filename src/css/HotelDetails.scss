@@ -1,398 +1,135 @@
+@use "variables" as *;
+@use "mixins" as *;
+@use "sheets" as *;
 
+.bottom-sheet,
+.modal-window {
+    .hotel-image,
+    .image-fallback.hotel-image { width: 100%; height: 11rem; border-radius: $r-lg; object-fit: cover; }
 
-
-$secondary-text: rgb(180, 190, 200);
-$bg-color1: rgba(10, 13, 20);
-$btn-color: rgb(210, 221, 230);
-$transix: 0.35s ease;
-$transix-fast: 0.2s ease;
-
-$filter-white: brightness(0) invert(1) saturate(0.1) brightness(0.85);
-$filter-white-lighter: brightness(0) saturate(100%) invert(67%) sepia(8%) saturate(293%) hue-rotate(155deg) brightness(92%) contrast(88%);
-$filter-blue: brightness(0) saturate(100%) invert(25%) sepia(95%) saturate(3000%) hue-rotate(200deg) brightness(100%) contrast(100%);
-
-$bg-color2: rgba(10, 13, 20, 0.55);
-$bg-color3: rgba(15, 38, 46);
-$bg-color4: rgba(44, 66, 76);
-$bg-color5: rgb(141, 154, 160);
-$input-box: rgba(255, 255, 255, 0.06);
-$bg-color-dsk: rgba(18, 31, 39);
-$accent: rgba(80, 180, 200);
-$accent-dim: rgba(80, 180, 200, 0.12);
-$card-hover: rgba(55, 82, 94);
-$border-subtle: rgba(255, 255, 255, 0.07);
-
-$font-xs: clamp(0.9rem, 1.1vw, 1.1rem);
-$font-sm: clamp(1.1rem, 1.3vw, 1.2rem);
-$font-md: clamp(1.2rem, 1.4vw, 1.4rem);
-$font-lg: clamp(1.4rem, 1.7vw, 1.7rem);
-$font-xl: clamp(1.8rem, 2.2vw, 2.2rem);
-
-
-
-
-
-.hotel-header, .modal-top-left {
-    display: flex;
-    gap: 1.5rem;
-    // border: 2px solid white;
-
-    .hotel-image{
-        width: 10rem;
-        height: 10rem;
-        border-radius: 5px;
-        flex-shrink: 0;
+    .hotel-header {
+        .text h5 { font-size: $fs-xl; letter-spacing: -0.01em; }
     }
 
-    .text {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        margin-top: 1.5rem;
-        // border: 2px solid white;
-
-        h5 {
-            font-size: 1.5rem;
-            font-weight: 550;
-            letter-spacing: 0.5px;
-           
-        }
-
-        .stars-row {
-            display: flex;
-            align-items: center;
-            gap: 2px;
-
-            img {
-                width: 1.4rem;
-                height: 1.4rem;
-                
-            }
-
-            .review-score {
-                margin-left: 1rem;
-                font-weight: 600;
-                color: $accent;
-                font-size: 1.4rem;
-                font-style: italic;
-            }
-
-            .review-label {
-                margin-left: 1rem;
-                letter-spacing: 0.5px;
-                font-size: 1.2rem;
-                font-weight: 400;
-                color: $secondary-text;
-            }
-        }
-
-        .address-row {
-            display: flex;
-            flex-direction: row;
-            gap: 0.5rem;
-            align-items: center;
-           
-
-            img {
-                width: 3rem;
-                height: 3rem;
-                filter: $filter-white;
-            }
-
-            p {
-                font-size: 1.2rem;
-                font-weight: 400;
-                color: $secondary-text;
-               
-            }
-        }
-    }
-}
-
-
-.stay-info {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 16px;
-    
-
-    .stay-info-item {
-        border: 1px solid $bg-color3;
-        border-radius: 5px;
-        padding: 8px 10px;
-        background-color: $bg-color2;
-
-        p {
-            font-size: 1.2rem;
-            color: $secondary-text;
-            margin-bottom: 4px;
-        }
-
-        h6 {
-            font-size: 14px;
-            font-weight: 550;
-            letter-spacing: 0.5px;
-         
-        }
-    }
-}
-
-
-.amenities {
-    margin-top: 20px;
-    // border: 2px solid white;
-
-    h4 {
-        font-size: 1.4rem;
-        font-weight: 550;
-        letter-spacing: 0.5px;
-        margin-bottom: 10px;
-        color: $filter-white-lighter;
-    }
-
-    .amenities-pecs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-
-        .pec-pill {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 12px;
-            border-radius: 20px;
-            
-            background-color: $bg-color3;
-        
-            font-size: 12px;
-
-            img {
-                width: 14px;
-                height: 14px;
-                filter: $filter-white;
-            }
-
-            .pec-pill--more {
-               
-                font-weight: 400;
-                letter-spacing: 2px;
-            }
-        }
-    }
-}
-
-
-.room-types {
-    margin-top: 20px;
-
-    h4 {
-        font-size: 14px;
-        font-weight: 550;
-        letter-spacing: 0.5px;
-        color: $filter-white-lighter;
-        margin-bottom: 10px;
-    }
-
-    .room-item {
+    .stars-row {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 10px 0;
-        border-bottom: 1px solid $bg-color3;
+        gap: 3px;
+        margin-top: $sp-1;
 
-        &:last-child {
-            border-bottom: none;
-        }
-
-        .room-image{
-            width: 48px;
-            height: 48px;
-           
-            border-radius: 6px;
-            flex-shrink: 0;
-        }
-
-        .room-info {
-            flex: 1;
-
-            h6 {
-                font-size: 13px;
-                font-weight: 600;
-               
-            }
-
-            p {
-                font-size: 12px;
-               
-                margin-top: 2px;
-            }
-        }
-
-        .room-action {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            .room-price {
-                text-align: right;
-
-                h5 {
-                    font-size: 14px;
-                    font-weight: 600;
-                  
-                }
-
-                p {
-                    font-size: 11px;
-                   
-                }
-            }
-
-            .select-btn {
-                padding: 6px 14px;
-                border-radius: 16px;
-                border: 1px solid $accent;
-                background-color: transparent;
-                color: $accent;
-                font-size: 12px;
-                font-weight: 600;
-                transition: $transix;
-
-                &:hover {
-                    background-color: $accent;
-                    color: $bg-color1;
-                }
-            }
-        }
+        img { width: 1rem; height: 1rem; object-fit: contain; }
     }
-}
 
+    .review-score { margin-left: $sp-2; padding: 0.1rem 0.55rem; border-radius: $r-sm; background: $primary; color: $text-inverse; font-size: $fs-sm; font-weight: $fw-bold; }
+    .review-label { margin-left: $sp-1; font-size: $fs-sm; color: $text-2; }
 
-.modal-window {
+    .address-row {
+        display: flex;
+        align-items: center;
+        gap: $sp-2;
+        margin-top: $sp-2;
+        font-size: $fs-sm;
+        color: $text-2;
+
+        img { width: 1rem; height: 1rem; object-fit: contain; filter: $f-primary; }
+    }
 
     .stay-info {
-        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $sp-2;
+        padding: $sp-3;
+        border-radius: $r-lg;
+        background: $indigo-900;
+        color: $text-inverse;
+
+        .stay-info-item {
+            display: grid;
+            gap: 2px;
+            padding: 0 $sp-2;
+
+            &:not(:first-child) { border-left: 1px solid $line-inverse; }
+            p { font-size: $fs-xs; color: $text-inverse-2; }
+            h6 { font-size: $fs-sm; color: $accent; }
+        }
     }
 
-    .modal-body {
-        display: flex;
-        gap: 24px;
-        margin-top: 24px;
+    .amenities {
+        h4 { @include section-title; }
 
-        .modal-main {
-            flex: 2;
+        .amenities-pecs { display: flex; flex-wrap: wrap; gap: $sp-2; }
+
+        .pec-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: $sp-2;
+            padding: 0.4rem 0.85rem;
+            border: 1px solid $border;
+            border-radius: $r-pill;
+            background: $bg;
+            font-size: $fs-sm;
+            color: $text-2;
+
+            img { width: 1rem; height: 1rem; object-fit: contain; filter: $f-primary; }
+            &--more { border-style: dashed; color: $primary; font-weight: $fw-bold; }
+        }
+    }
+
+    .room-types {
+        display: grid;
+        gap: $sp-3;
+
+        h4 { @include section-title; margin-bottom: 0; }
+
+        .room-item {
+            display: grid;
+            grid-template-columns: 5rem 1fr;
+            gap: $sp-3;
+            padding: $sp-3;
+            border: 1px solid $border;
+            border-radius: $r-lg;
+            transition: border-color $t-fast ease, box-shadow $t-fast ease;
+
+            &:hover { border-color: $secondary; box-shadow: $shadow-sm; }
         }
 
-        .modal-side {
-            flex: 1;
+        .room-image,
+        .image-fallback.room-image { width: 5rem; height: 100%; min-height: 4.5rem; border-radius: $r-md; object-fit: cover; font-size: $fs-xs; }
+
+        .room-info { grid-column: 2; h6 { font-size: $fs-md; } p { font-size: $fs-sm; color: $text-2; } }
+
+        .room-action {
+            grid-column: 1 / -1;
             display: flex;
-            flex-direction: column;
-            gap: 12px;
-
-            .side-card {
-                border: 1px solid $bg-color3;
-                border-radius: 10px;
-                padding: 14px;
-                background-color: $bg-color2;
-
-                p {
-                    font-size: 1.2rem;
-                    
-                    margin-bottom: 6px;
-                }
-
-                h3 {
-                    font-size: 22px;
-                    font-weight: 550;
-                    
-                }
-
-                h6 {
-                    font-size: 13px;
-                    font-weight: 600;
-                    
-                    margin-bottom: 4px;
-                }
-
-                .policy-note {
-                    font-size: 12px;
-                   
-                }
-            }
+            align-items: center;
+            justify-content: space-between;
+            gap: $sp-3;
+            padding-top: $sp-3;
+            border-top: 2px dashed $border;
         }
+
+        .room-price { display: flex; align-items: baseline; gap: $sp-1; h5 { font-size: $fs-xl; letter-spacing: -0.02em; } p { font-size: $fs-xs; color: $text-3; } }
+
+        .select-btn { padding: 0.5rem 1.3rem; border-radius: $r-md; background: $primary-soft; color: $primary; font-weight: $fw-bold; transition: background $t-fast ease, color $t-fast ease; &:hover { background: $primary; color: $text-inverse; } }
     }
-}
-
-
-.book-btn {
-    border: 2px solid white;
-   
 
     .price-pill {
-        display: flex;
-        align-items: baseline;
-        gap: 2px;
-        font-weight: 600;
-        margin-right: 8px;
+        padding: 0.15rem 0.5rem;
+        white-space: nowrap;
+        border-radius: $r-pill;
+        background: $accent;
+        color: $accent-ink;
+        font-weight: $fw-heavy;
 
-        small {
-            font-size: 11px;
-            font-weight: 400;
-            opacity: 0.8;
-        }
-    }
-}
-
-.modal-footer{
-    
-    
-    .footer-top{
-
-        .favorite{
-            img{
-                width: 2.5rem;
-                height: 2.5rem;
-            }
-            p{
-                font-size: 1.2rem;
-            }
-        }
-        .share{
-             img{
-                width: 2.5rem;
-                height: 2.5rem;
-            }
-            p{
-                font-size: 1.2rem;
-            }
-        }
+        small { font-size: $fs-xs; font-weight: $fw-medium; }
     }
 
-    .disclaimer{
-        font-size: 1.2rem;
+    .modal-main { display: grid; gap: $sp-6; }
+    .policy-note { margin-top: $sp-1; font-size: $fs-xs; color: $text-3; }
 }
 
-}
+.bottom-sheet .details-footer .book-btn { gap: $sp-2; }
 
-.image-fallback {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: $bg-color3;
-    color: $filter-white;
-    font-size: 0.8rem;
-    text-align: center;
-    padding: 8px;
-}
+.modal-window .modal-top-left .hotel-image { width: 9rem; height: 6rem; }
 
-
-.favorited {
-    filter: invert(29%) sepia(94%) saturate(3207%) hue-rotate(337deg) brightness(95%) contrast(96%);
-    transform: scale(1.1);
-    transition: transform 0.15s ease, filter 0.15s ease;
-}
-
-.bottom-sheet{
-    padding-bottom: 0;
-}
+.modal-window .modal-top-left:has(.hotel-image) { align-items: flex-start; gap: $sp-4; }

@@ -16,7 +16,7 @@ import hidePasswordIcon from "/icons/hide_password.png";
 import "../css/Register.css";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { supabase } from "../lib/supabaseClient";
+import { isSupabaseConfigured, supabase } from "../lib/supabaseClient";
 
 const Register = function () {
 
@@ -32,9 +32,13 @@ const Register = function () {
 
     const [showPassword, setShowPassword] = useState(false);
 
-    const handleRegister = async function () {
-
+    const handleRegister = async function (event) {
+        event?.preventDefault();
         setError("");
+
+        if (!isSupabaseConfigured || !supabase) {
+            return setError("Registration is not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your frontend environment.");
+        }
 
         if (!name.trim()) {
             return setError("Please enter your full name");
@@ -54,17 +58,16 @@ const Register = function () {
 
         setLoading(true);
 
+        try {
         const { data, error } = await supabase.auth.signUp({
-            email,
+            email: email.trim(),
             password,
             options: {
                 data: {
-                    full_name: name,
+                    full_name: name.trim(),
                 },
             },
         });
-
-        setLoading(false);
 
         if (error) {
 
@@ -81,7 +84,16 @@ const Register = function () {
             return setError(error.message);
         }
 
-        navigate("/dashboard");
+        if (data?.session) {
+            navigate("/dashboard");
+        } else {
+            navigate("/login", { state: { message: "Your account has been created. Check your email to confirm your address, then log in." } });
+        }
+        } catch {
+            setError("We couldn't create your account. Please check your connection and try again.");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -204,7 +216,7 @@ const Register = function () {
                             </div>
 
 
-                            <form>
+                            <form onSubmit={handleRegister}>
 
                                 {error && (
                                     <p className="error-message">
@@ -394,9 +406,8 @@ const Register = function () {
 
 
                                 <button
-                                    type="button"
+                                    type="submit"
                                     className="register-btn"
-                                    onClick={handleRegister}
                                     disabled={loading}
                                 >
 
