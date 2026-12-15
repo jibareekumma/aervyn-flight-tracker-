@@ -1,7 +1,5 @@
 
 
-
-
 import { useState, useRef, useEffect } from "react"
 import "../css/Destination.css"
 
@@ -52,6 +50,29 @@ const cars = [
 
 
 const CARD_WIDTH = 216
+const AUTO_SCROLL_DELAY = 2800
+const SLIDE_TRANSITION = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)"
+
+const useAutoScroll = function (enabled, maxOffset, setOffset, paused) {
+
+    const directionRef = useRef(1)
+
+    useEffect(() => {
+        if (!enabled || paused || maxOffset <= 0) return
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+        const timer = setInterval(() => {
+            setOffset(prev => {
+                if (prev >= maxOffset) directionRef.current = -1
+                if (prev <= 0) directionRef.current = 1
+                const next = prev + directionRef.current * CARD_WIDTH
+                return Math.min(maxOffset, Math.max(0, next))
+            })
+        }, AUTO_SCROLL_DELAY)
+
+        return () => clearInterval(timer)
+    }, [enabled, paused, maxOffset, setOffset])
+}
 
 const Destination = function ({activeTabs}) {
 
@@ -66,6 +87,8 @@ const Destination = function ({activeTabs}) {
     const [carsOffset, setCarsOffset]       = useState(0)
     const [carsMaxOffset, setCarsMaxOffset] = useState(0)
     const carsWrapperRef                    = useRef(null)
+
+    const [paused, setPaused] = useState(false)
 
 
     useEffect(() => {
@@ -88,6 +111,10 @@ const Destination = function ({activeTabs}) {
 }, [activeTabs])
 
 
+    useAutoScroll(activeTabs === "flights", citiesMaxOffset, setCitiesOffset, paused)
+    useAutoScroll(activeTabs === "hotels", hotelsMaxOffset, setHotelsOffset, paused)
+    useAutoScroll(activeTabs === "cars", carsMaxOffset, setCarsOffset, paused)
+
 
     const scrollCitiesLeft  = () => setCitiesOffset(prev => Math.max(0, prev - CARD_WIDTH))
     const scrollCitiesRight = () => setCitiesOffset(prev => Math.min(citiesMaxOffset, prev + CARD_WIDTH))
@@ -98,6 +125,13 @@ const Destination = function ({activeTabs}) {
 
     const scrollCarsLeft  = () => setCarsOffset(prev => Math.max(0, prev - CARD_WIDTH))
     const scrollCarsRight = () => setCarsOffset(prev => Math.min(carsMaxOffset, prev + CARD_WIDTH))
+
+    const pauseHandlers = {
+        onMouseEnter: () => setPaused(true),
+        onMouseLeave: () => setPaused(false),
+        onTouchStart: () => setPaused(true),
+        onTouchEnd:   () => setPaused(false),
+    }
    
     return <>
 
@@ -109,9 +143,9 @@ const Destination = function ({activeTabs}) {
                 <a href="">View all</a>
             </div>
 
-            <div className='cities-wrapper' ref={citiesWrapperRef}>
+            <div className='cities-wrapper' ref={citiesWrapperRef} {...pauseHandlers}>
             {citiesOffset > 0 && <button className='carousel-btn left' onClick={scrollCitiesLeft}>‹</button>}
-            <div className='cities' style={{ transform: `translateX(-${citiesOffset}px)` }}>
+            <div className='cities' style={{ transform: `translateX(-${citiesOffset}px)`, transition: SLIDE_TRANSITION }}>
                     {cities.map((city) => (
                         <div className={`city ${city.className}`} 
                         key={city.name}>
@@ -149,11 +183,11 @@ const Destination = function ({activeTabs}) {
                 <a href="">View all</a>
             </div>
 
-            <div className='cities-wrapper' ref={hotelsWrapperRef}>
+            <div className='cities-wrapper' ref={hotelsWrapperRef} {...pauseHandlers}>
             {hotelsOffset > 0 && <button 
             className='carousel-btn left' 
     onClick={scrollHotelsLeft}>‹</button>}
-    <div className='cities' style={{ transform: `translateX(-${hotelsOffset}px)` }}>
+    <div className='cities' style={{ transform: `translateX(-${hotelsOffset}px)`, transition: SLIDE_TRANSITION }}>
                     {hotels.map((hotel) => (
                         <div className={`city ${hotel.className}`} key={hotel.name}>
     <div className='inner-container'>
@@ -187,9 +221,9 @@ const Destination = function ({activeTabs}) {
         
     </div>
 
-    <div className='cities-wrapper' ref={carsWrapperRef}>
+    <div className='cities-wrapper' ref={carsWrapperRef} {...pauseHandlers}>
         {carsOffset > 0 && <button className='carousel-btn left' onClick={scrollCarsLeft}>‹</button>}
-        <div className='cities' style={{ transform: `translateX(-${carsOffset}px)` }}>
+        <div className='cities' style={{ transform: `translateX(-${carsOffset}px)`, transition: SLIDE_TRANSITION }}>
             {cars.map((car) => (
                 <div className={`city ${car.className}`} key={car.name}>
                     <div className='inner-container'>
