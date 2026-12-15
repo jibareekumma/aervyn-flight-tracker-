@@ -1,62 +1,94 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { isSupabaseConfigured, supabase } from "../lib/supabaseClient";
 
-const AuthContext = createContext(null);
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(isSupabaseConfigured);
-  const [authError, setAuthError] = useState("");
+import { createContext, useContext, useEffect, useState } from "react"
 
-  useEffect(() => {
-    if (!isSupabaseConfigured || !supabase) {
-      return undefined;
+import { apiRequest, tokenStore } from "../lib/api"
+
+const AuthContext = createContext(null)
+
+const shapeUser = function (data) {
+    if (!data) return null
+
+    return {
+        id: data.id,
+        email: data.email,
+        full_name: data.full_name,
+        user_metadata: { full_name: data.full_name },
     }
-
-    let isMounted = true;
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (isMounted) {
-        setUser(session?.user ?? null);
-        setAuthError("");
-        setLoading(false);
-      }
-    });
-
-    supabase.auth
-      .getSession()
-      .then(({ data, error }) => {
-        if (!isMounted) return;
-        if (error) setAuthError(error.message);
-        setUser(data?.session?.user ?? null);
-        setLoading(false);
-      })
-      .catch((error) => {
-        if (!isMounted) return;
-        setAuthError(error instanceof Error ? error.message : "Unable to restore your session.");
-        setLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-      subscription.unsubscribe();
-    };
-  }, []);
-
-  return (
-    <AuthContext.Provider value={{ user, loading, authError, isConfigured: isSupabaseConfigured }}>
-      {children}
-    </AuthContext.Provider>
-  );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider.");
-  }
-  return context;
+export const AuthProvider = function ({ children }) {
+
+    const [user, setUser] = useState(null)
+    const [loading, setLoading] = useState(true)
+
+    useEffect(function () {
+        const restoreSession = async function () {
+            if (!tokenStore.getAccess() && !tokenStore.getRefresh()) {
+                setLoading(false)
+                return
+            }
+
+            try {
+                const data = await apiRequest("/api/auth/me/")
+                setUser(shapeUser(data))
+            } catch {
+                setUser(null)
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        restoreSession()
+    }, [])
+
+    const register = async function (fullName, email, password) {
+        const data = await apiRequest("/api/auth/register/", {
+            method: "POST",
+            body: { full_name: fullName, email, password },
+            auth: false,
+        })
+
+        tokenStore.set(data.access, data.refresh)
+        setUser(shapeUser(data.user))
+    }
+
+    const login = async function (email, password) {
+        const data = await apiRequest("/api/auth/login/", {
+            method: "POST",
+            body: { email, password },
+            auth: false,
+        })
+
+        tokenStore.set(data.access, data.refresh)
+        setUser(shapeUser(data.user))
+    }
+
+    const logout = async function () {
+        const refresh = tokenStore.getRefresh()
+
+        try {
+            if (refresh) {
+                await apiRequest("/api/auth/logout/", {
+                    method: "POST",
+                    body: { refresh },
+                    auth: false,
+                })
+            }
+        } catch {
+        } finally {
+            tokenStore.clear()
+            setUser(null)
+        }
+    }
+
+    return (
+        <AuthContext.Provider value={{ user, loading, register, login, logout }}>
+            {children}
+        </AuthContext.Provider>
+    )
+}
+
+export const useAuth = function () {
+    return useContext(AuthContext)
 }

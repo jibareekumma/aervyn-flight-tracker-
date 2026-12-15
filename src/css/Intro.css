@@ -54,13 +54,15 @@
 .intro-header .logo-image {
   height: 2.2rem;
   width: auto;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .intro-header .hamburger-menu {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0.7rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.1);
   filter: brightness(0) invert(1);
@@ -362,7 +364,8 @@
   width: 2.75rem;
   height: 2.75rem;
   padding: 0.65rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   border-radius: 14px;
   background: rgba(199, 242, 59, 0.14);
   filter: brightness(0) saturate(100%) invert(87%) sepia(85%) saturate(528%) hue-rotate(19deg) brightness(99%) contrast(92%);
@@ -383,6 +386,4 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-/*# sourceMappingURL=Intro.css.map */
+}/*# sourceMappingURL=Intro.css.map */

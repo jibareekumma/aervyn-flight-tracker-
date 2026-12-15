@@ -97,7 +97,8 @@
   width: 1.3rem;
   height: 1.3rem;
   margin: 0.6rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .profile-container .link-item p {
@@ -107,7 +108,8 @@
 .profile-container .link-item .open-icon {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(25%) sepia(48%) saturate(2218%) hue-rotate(197deg) brightness(99%) contrast(23%);
   transition: transform 0.18s ease;
 }
@@ -136,7 +138,8 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   border: 3px solid #FFFFFF;
   box-shadow: 0 0 0 3px #C7F23B;
 }
@@ -159,7 +162,8 @@
 .profile-image-container .profile-avatar .icon-container img {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .profile-image-container .profile-avatar .icon-container input[type=file] {
@@ -167,6 +171,4 @@
   inset: 0;
   opacity: 0;
   cursor: pointer;
-}
-
-/*# sourceMappingURL=UserProfile.css.map */
+}/*# sourceMappingURL=UserProfile.css.map */

@@ -5,7 +5,8 @@
   width: 100%;
   height: 11rem;
   border-radius: 20px;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .bottom-sheet .hotel-header .text h5,
 .modal-window .hotel-header .text h5 {
@@ -23,7 +24,8 @@
 .modal-window .stars-row img {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .bottom-sheet .review-score,
 .modal-window .review-score {
@@ -54,7 +56,8 @@
 .modal-window .address-row img {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(29%) sepia(68%) saturate(1120%) hue-rotate(200deg) brightness(90%) contrast(100%);
 }
 .bottom-sheet .stay-info,
@@ -114,7 +117,8 @@
 .modal-window .amenities .pec-pill img {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(29%) sepia(68%) saturate(1120%) hue-rotate(200deg) brightness(90%) contrast(100%);
 }
 .bottom-sheet .amenities .pec-pill--more,
@@ -157,7 +161,8 @@
   height: 100%;
   min-height: 4.5rem;
   border-radius: 14px;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   font-size: 0.75rem;
 }
 .bottom-sheet .room-types .room-info,
@@ -251,6 +256,4 @@
 .modal-window .modal-top-left:has(.hotel-image) {
   align-items: flex-start;
   gap: 1rem;
-}
-
-/*# sourceMappingURL=HotelDetails.css.map */
+}/*# sourceMappingURL=HotelDetails.css.map */

@@ -1,6 +1,5 @@
 
 
-
 import leftArrow from "/icons/left_arrow_icon.png";
 import mainLogo from "/icons/main-icon.png";
 import profileIcon from "/icons/profile_icon.png";
@@ -16,11 +15,12 @@ import hidePasswordIcon from "/icons/hide_password.png";
 import "../css/Register.css";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { isSupabaseConfigured, supabase } from "../lib/supabaseClient";
+import { useAuth } from "../context/AuthContext";
 
 const Register = function () {
 
     const navigate = useNavigate();
+    const { register } = useAuth();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -35,10 +35,6 @@ const Register = function () {
     const handleRegister = async function (event) {
         event?.preventDefault();
         setError("");
-
-        if (!isSupabaseConfigured || !supabase) {
-            return setError("Registration is not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your frontend environment.");
-        }
 
         if (!name.trim()) {
             return setError("Please enter your full name");
@@ -59,38 +55,10 @@ const Register = function () {
         setLoading(true);
 
         try {
-        const { data, error } = await supabase.auth.signUp({
-            email: email.trim(),
-            password,
-            options: {
-                data: {
-                    full_name: name.trim(),
-                },
-            },
-        });
-
-        if (error) {
-
-            if (
-                error.message
-                    .toLowerCase()
-                    .includes("already registered")
-            ) {
-                return setError(
-                    "An account with this email already exists. Please log in instead."
-                );
-            }
-
-            return setError(error.message);
-        }
-
-        if (data?.session) {
+            await register(name.trim(), email.trim(), password);
             navigate("/dashboard");
-        } else {
-            navigate("/login", { state: { message: "Your account has been created. Check your email to confirm your address, then log in." } });
-        }
-        } catch {
-            setError("We couldn't create your account. Please check your connection and try again.");
+        } catch (err) {
+            setError(err.message);
         } finally {
             setLoading(false);
         }
@@ -102,7 +70,6 @@ const Register = function () {
 
                 <div className="login-card-dskp">
 
-                    {/* DESKTOP LEFT SIDE */}
                     <div
                         className="image-container-dskp"
                         style={{
@@ -149,7 +116,6 @@ const Register = function () {
                     </div>
 
 
-                    {/* REGISTER FORM */}
                     <div
                         className="entry-page"
                         id="register-container"
@@ -162,7 +128,6 @@ const Register = function () {
                         </div>
 
 
-                        {/* MOBILE HEADER */}
                         <div className="register-header">
 
                             <div>
@@ -194,7 +159,6 @@ const Register = function () {
 
                             <div className="header-main">
 
-                                {/* MOBILE TEXT */}
                                 <h4 className="mobile-only">
                                     Create Account
                                 </h4>
@@ -204,7 +168,6 @@ const Register = function () {
                                 </p>
 
 
-                                {/* DESKTOP TEXT */}
                                 <h4 className="desktop-only">
                                     Create your account
                                 </h4>
@@ -228,7 +191,6 @@ const Register = function () {
                                 <div className="form-inputs">
 
 
-                                    {/* NAME INPUT */}
                                     <div className="input-container">
 
                                         <div className="icon-box">
@@ -252,7 +214,6 @@ const Register = function () {
                                     </div>
 
 
-                                    {/* EMAIL INPUT */}
                                     <div className="input-container">
 
                                         <div className="icon-box">
@@ -276,7 +237,6 @@ const Register = function () {
                                     </div>
 
 
-                                    {/* PASSWORD INPUT */}
                                     <div className="input-container">
 
                                         <div className="icon-box">
@@ -330,7 +290,6 @@ const Register = function () {
                                     </div>
 
 
-                                    {/* CONFIRM PASSWORD */}
                                     <div className="input-container">
 
                                         <div className="icon-box">

@@ -60,7 +60,8 @@
 .user-detail-header .bell-icon img {
   width: 1.15rem;
   height: 1.15rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .user-detail-header .bell-icon img.favorited {
@@ -91,7 +92,8 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   cursor: pointer;
   border: 2px solid #FFFFFF;
   box-shadow: 0 0 0 2px #3B42E6;
@@ -113,6 +115,7 @@
 }
 @media (min-width: 768px) {
   .grouped-navigation {
+    width: -moz-fit-content;
     width: fit-content;
   }
 }
@@ -124,7 +127,9 @@
   font-weight: 500;
   color: #4E5380;
   cursor: pointer;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   transition: background 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .grouped-navigation .grouped-item:hover {
@@ -217,7 +222,8 @@
 #navigated-section .arrow-container img {
   width: 1.1rem;
   height: 1.1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 #navigated-section .arrow-container:hover {
@@ -258,6 +264,9 @@
   color-scheme: dark;
   transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
+#navigated-section select::-moz-placeholder, #navigated-section input::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
 #navigated-section select::placeholder,
 #navigated-section input::placeholder {
   color: rgba(255, 255, 255, 0.72);
@@ -283,7 +292,8 @@
 #navigated-section .select-icon {
   width: 0.9rem;
   height: 0.9rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) invert(1);
   opacity: 0.8;
 }
@@ -346,6 +356,4 @@
   #navigated-section .search-btn {
     grid-column: auto;
   }
-}
-
-/*# sourceMappingURL=Header.css.map */
+}/*# sourceMappingURL=Header.css.map */

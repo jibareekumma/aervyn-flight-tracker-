@@ -37,7 +37,7 @@ const EditProfile = function ({ onClose, pfp, name, handleSave }) {
 
     const handleImgChange = (e) => {
         const file = e.target.files[0];
-
+    
         if(!file) return;
         if (!file.type.startsWith("image/")) {
             setImageError("Choose a valid image file.");

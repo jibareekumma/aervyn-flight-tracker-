@@ -102,6 +102,11 @@ select, input {
   outline: none;
 }
 
+::-moz-selection {
+  background: #C7F23B;
+  color: #1B2400;
+}
+
 ::selection {
   background: #C7F23B;
   color: #1B2400;
@@ -224,6 +229,7 @@ select, input {
 }
 @media (min-width: 768px) {
   .filter-tabs {
+    width: -moz-fit-content;
     width: fit-content;
   }
 }
@@ -301,6 +307,4 @@ img[src*=favorite_icon].favorited {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/*# sourceMappingURL=index.css.map */
+}/*# sourceMappingURL=index.css.map */

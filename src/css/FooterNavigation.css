@@ -32,7 +32,8 @@ nav:not([class]) .nav-container {
 nav:not([class]) .nav-container img {
   width: 1.35rem;
   height: 1.35rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(70%) sepia(24%) saturate(515%) hue-rotate(197deg) brightness(100%) contrast(106%);
   transition: filter 0.18s ease, transform 0.18s ease;
 }
@@ -90,7 +91,8 @@ nav:not([class]) .nav-container:hover p {
 .desktop-nav-dsk .icon img {
   width: 1.5rem;
   height: 1.5rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(29%) sepia(68%) saturate(1120%) hue-rotate(200deg) brightness(90%) contrast(100%);
 }
 .desktop-nav-dsk .texts h6 {
@@ -99,6 +101,4 @@ nav:not([class]) .nav-container:hover p {
 .desktop-nav-dsk .texts p {
   font-size: 0.875rem;
   color: #4E5380;
-}
-
-/*# sourceMappingURL=FooterNavigation.css.map */
+}/*# sourceMappingURL=FooterNavigation.css.map */

@@ -53,7 +53,8 @@
   width: 2.75rem;
   height: 2.75rem;
   padding: 5px;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   border-radius: 14px;
   background: #ECEEFB;
 }
@@ -82,7 +83,8 @@
 .bottom-sheet .icon-item img {
   width: 1.15rem;
   height: 1.15rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .bottom-sheet .icon-item img.favorited {
@@ -131,7 +133,8 @@
 .bottom-sheet .details-price .average img {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) invert(1);
 }
 .bottom-sheet .details-price .weight-p {
@@ -244,7 +247,8 @@
 .bottom-sheet .flightDetailsCard__close img {
   width: 1.15rem;
   height: 1.15rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .bottom-sheet .flightDetailsCard__close img.favorited {
@@ -342,7 +346,8 @@
 .bottom-sheet .class-details .details-icon img {
   width: 1.4rem;
   height: 1.4rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(29%) sepia(68%) saturate(1120%) hue-rotate(200deg) brightness(90%) contrast(100%);
 }
 .bottom-sheet .class-details .details-text h5 {
@@ -430,7 +435,8 @@
 .bottom-sheet .details-footer .share img {
   width: 1.15rem;
   height: 1.15rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .bottom-sheet .details-footer .favorite img.favorited,
@@ -488,7 +494,8 @@
 .bottom-sheet .details-footer .book-btn img {
   width: 1.1rem;
   height: 1.1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) invert(1);
   transition: transform 0.18s ease;
 }
@@ -545,7 +552,8 @@
   width: 3rem;
   height: 3rem;
   padding: 5px;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   border-radius: 14px;
   background: #ECEEFB;
 }
@@ -574,7 +582,8 @@
 .modal-window .icon-item img {
   width: 1.15rem;
   height: 1.15rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .modal-window .icon-item img.favorited {
@@ -685,7 +694,8 @@
 .modal-window .modal-meta .meta-item img {
   width: 1.6rem;
   height: 1.6rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(29%) sepia(68%) saturate(1120%) hue-rotate(200deg) brightness(90%) contrast(100%);
 }
 .modal-window .modal-meta .text p {
@@ -825,7 +835,8 @@
   width: 2rem;
   height: 2rem;
   padding: 3px;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   border-radius: 8px;
   background: #FFFFFF;
 }
@@ -884,7 +895,8 @@
 .modal-window .modal-footer .share img {
   width: 1.2rem;
   height: 1.2rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .modal-window .modal-footer .favorite img.favorited,
@@ -937,7 +949,8 @@
 .modal-window .modal-footer .book-btn img {
   width: 1.1rem;
   height: 1.1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) invert(1);
   transition: transform 0.18s ease;
 }
@@ -952,6 +965,4 @@
   margin-top: 0.75rem;
   font-size: 0.75rem;
   color: #7C81A8;
-}
-
-/*# sourceMappingURL=FlightDetail.css.map */
+}/*# sourceMappingURL=FlightDetail.css.map */

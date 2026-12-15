@@ -1,7 +1,5 @@
 
 
-
-
 import leftArrow from "/icons/left_arrow_icon.png"
 import mainLogo from "/icons/main-icon.png"
 import mailIcon from "/icons/email icon.png"
@@ -18,108 +16,54 @@ import "../css/Register.css"
 import { useLocation, useNavigate } from "react-router-dom"
 import { useState } from "react"
 
-import { isSupabaseConfigured, supabase } from "../lib/supabaseClient"
+import { useAuth } from "../context/AuthContext"
 
 const Login = function (){
 
     const navigate = useNavigate()
     const location = useLocation()
+    const { login } = useAuth()
 
     const [notice, setNotice] = useState(location.state?.message || "")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
 
-
     const [showPassword, setShowPassword] = useState(false);
 
+    const [error, setError] = useState("")
+    const [loading, setLoading] = useState(false)
 
+    const handleLogin = async function(event){
+        event?.preventDefault();
+        setError("");
+        setNotice("");
 
-       // Sign in Logics
-        // const [user, setUser] = useState(null)
-        const [error, setError] = useState("")
-        const [loading, setLoading] = useState(false)
-    
-        const handleLogin = async function(event){
-            event?.preventDefault();
-            setError("");
+        if (!email.trim() || !password) {
+            setError("Enter your email address and password to continue.");
+            return;
+        }
 
-            if (!isSupabaseConfigured || !supabase) {
-                setError("Authentication is not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your frontend environment.");
-                return;
-            }
-            if (!email.trim() || !password) {
-                setError("Enter your email address and password to continue.");
-                return;
-            }
+        setLoading(true);
+        try {
+            await login(email.trim(), password);
+            navigate("/dashboard");
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-            setLoading(true);
-            try {
-                const { error: signInError } = await supabase.auth.signInWithPassword({
-                    email: email.trim(),
-                    password,
-                });
-                if (signInError) {
-                    setError(signInError.message);
-                    return;
-                }
-                navigate("/dashboard");
-            } catch {
-                setError("We couldn't sign you in. Please check your connection and try again.");
-            } finally {
-                setLoading(false);
-            }
-        };
+    const handlePasswordReset = function () {
+        setNotice("");
+        setError("Password reset is not available yet.");
+    };
 
-        const handlePasswordReset = async () => {
-            setError("");
-            setNotice("");
-            if (!isSupabaseConfigured || !supabase) {
-                setError("Password recovery is unavailable until Supabase is configured.");
-                return;
-            }
-            if (!email.trim()) {
-                setError("Enter your email address first, then request a reset link.");
-                return;
-            }
+    const handleOAuth = function () {
+        setNotice("");
+        setError("Social sign-in is not available yet. Please use your email and password.");
+    };
 
-            setLoading(true);
-            try {
-                const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-                    redirectTo: `${window.location.origin}/login`,
-                });
-                if (resetError) setError(resetError.message);
-                else setNotice("If an account exists for this address, password reset instructions will be sent to your email.");
-            } catch {
-                setError("Unable to request a password reset right now. Please try again.");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        const handleOAuth = async (provider) => {
-            setError("");
-            if (!isSupabaseConfigured || !supabase) {
-                setError("Social sign-in is unavailable until Supabase is configured.");
-                return;
-            }
-
-            setLoading(true);
-            try {
-                const { error: oauthError } = await supabase.auth.signInWithOAuth({
-                    provider,
-                    options: { redirectTo: `${window.location.origin}/dashboard` },
-                });
-                if (oauthError) setError(oauthError.message);
-            } catch {
-                setError("Unable to start social sign-in. Please try again.");
-            } finally {
-                setLoading(false);
-            }
-        };
-    
-
-
-    
     return <>
 
         <div id="register-container-dskp">
@@ -152,9 +96,6 @@ const Login = function (){
 
                     </div>
                 </div>
-
-
-                {/* Mobile Starts here  */}
 
                 <div className = 'entry-page'
                 id = 'register-container'>
@@ -244,8 +185,10 @@ const Login = function (){
                          >
                     {showPassword 
                     ? <img src = {hidePasswordIcon} 
+                    alt="Hide password"
                     className = 'password-sensitive'/> 
                     : <img src = {showPasswordIcon} 
+                    alt="Show password"
                     className = 'password-sensitive'/>}
                     </button>
                         </div>
@@ -283,21 +226,21 @@ const Login = function (){
                     <p>Or continue with</p>
 
                     <div className = 'footer-icon'>
-                        <button type = 'button' className = 'social-btn' id = 'google-btn' onClick={() => handleOAuth("google")} disabled={loading}>
+                        <button type = 'button' className = 'social-btn' id = 'google-btn' onClick={handleOAuth} disabled={loading}>
                             <img src = {googleIcon} 
                             alt="Google sign in icon"
                             />
                             <span className = 'social-label'>Google</span>
                         </button>
 
-                        <button type = 'button' className = 'social-btn' id = 'github-btn' onClick={() => handleOAuth("github")} disabled={loading}>
+                        <button type = 'button' className = 'social-btn' id = 'github-btn' onClick={handleOAuth} disabled={loading}>
                             <img src = {githubIcon1} 
                             alt="Github sign in icon"
                             />
                             <span className = 'social-label'>GitHub</span>
                         </button>
 
-                        <button type = 'button' className = 'social-btn' id = 'facebook-btn' onClick={() => handleOAuth("facebook")} disabled={loading}>
+                        <button type = 'button' className = 'social-btn' id = 'facebook-btn' onClick={handleOAuth} disabled={loading}>
                             <img src = {facebookIcon} 
                             alt="Facebook sign in icon"
                             />

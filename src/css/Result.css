@@ -51,7 +51,8 @@
 .result-header .icon-container img {
   width: 1.1rem;
   height: 1.1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) invert(1);
 }
 .result-header .icon-container:hover {
@@ -76,7 +77,8 @@
 .result-header .locations img {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(87%) sepia(85%) saturate(528%) hue-rotate(19deg) brightness(99%) contrast(92%);
 }
 .result-header .dates {
@@ -141,7 +143,8 @@
 .result-header .result-nav .nav-item img {
   width: 0.7rem;
   height: 0.7rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) invert(1);
   opacity: 0.8;
 }
@@ -218,7 +221,8 @@
 .details-item:not(#details-item-hotel) .airline-name .airline-logo-fallback {
   width: 2.5rem;
   height: 2.5rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   border-radius: 8px;
   background: #ECEEFB;
   padding: 4px;
@@ -262,7 +266,8 @@
 .details-item:not(#details-item-hotel) .time-details .two img {
   width: 4.5rem;
   height: 0.8rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(25%) sepia(48%) saturate(2218%) hue-rotate(197deg) brightness(99%) contrast(23%);
 }
 .details-item:not(#details-item-hotel) .time-details .two p {
@@ -312,7 +317,8 @@
   flex: 1;
   min-width: 1.5rem;
   height: 0.7rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(25%) sepia(48%) saturate(2218%) hue-rotate(197deg) brightness(99%) contrast(23%);
 }
 .details-item:not(#details-item-hotel) .time-details-dsk .two p {
@@ -336,7 +342,8 @@
 .details-item:not(#details-item-hotel) .price-detail img {
   width: 1.4rem;
   height: 1.4rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(25%) sepia(48%) saturate(2218%) hue-rotate(197deg) brightness(99%) contrast(23%);
   cursor: pointer;
   transition: transform 0.18s ease;
@@ -417,7 +424,8 @@
   width: 100%;
   height: 11rem;
   border-radius: 14px;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 @media (min-width: 768px) {
   .details-item#details-item-hotel .item-photo,
@@ -454,7 +462,8 @@
 .car-item-detail .stars-container img {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .details-item#details-item-hotel .rating,
 .car-item-detail .rating {
@@ -556,14 +565,16 @@
 .car-item-detail .item-action .visit-site .site-icon {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(29%) sepia(68%) saturate(1120%) hue-rotate(200deg) brightness(90%) contrast(100%);
 }
 .details-item#details-item-hotel .item-action .favorite-icon,
 .car-item-detail .item-action .favorite-icon {
   width: 1.5rem;
   height: 1.5rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(25%) sepia(48%) saturate(2218%) hue-rotate(197deg) brightness(99%) contrast(23%);
   transition: transform 0.18s ease, filter 0.18s ease;
 }
@@ -584,6 +595,4 @@
   .car-item-detail .item-action {
     flex-direction: column;
   }
-}
-
-/*# sourceMappingURL=Result.css.map */
+}/*# sourceMappingURL=Result.css.map */

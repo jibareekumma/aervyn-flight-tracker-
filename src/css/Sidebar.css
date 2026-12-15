@@ -23,8 +23,10 @@
 .desktop-sidebar .sidebar-logo {
   width: 2.75rem;
   height: 2.75rem;
-  object-fit: cover;
-  object-position: left center;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: left center;
+     object-position: left center;
 }
 .desktop-sidebar .sidebar-icons,
 .desktop-sidebar .sidebar-bottom {
@@ -46,7 +48,8 @@
 .desktop-sidebar .sidebar-icon img {
   width: 1.4rem;
   height: 1.4rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(70%) sepia(24%) saturate(515%) hue-rotate(197deg) brightness(100%) contrast(106%);
   transition: filter 0.18s ease;
 }
@@ -74,6 +77,4 @@
 }
 .desktop-sidebar .sidebar-bottom .sidebar-icon:hover img {
   animation: spin 1.2s linear infinite;
-}
-
-/*# sourceMappingURL=Sidebar.css.map */
+}/*# sourceMappingURL=Sidebar.css.map */

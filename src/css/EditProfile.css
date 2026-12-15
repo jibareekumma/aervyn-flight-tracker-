@@ -54,7 +54,8 @@
 .profile-edit-window .edit-header .icon-container img {
   width: 1.15rem;
   height: 1.15rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .profile-edit-window .edit-header .icon-container img.favorited {
@@ -162,7 +163,8 @@
 .profile-edit-window .log-out-btn img {
   width: 1.1rem;
   height: 1.1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(47%) sepia(9%) saturate(5623%) hue-rotate(301deg) brightness(88%) contrast(106%);
 }
 .profile-edit-window .log-out-btn:hover {
@@ -170,6 +172,4 @@
 }
 .profile-edit-window .error-message {
   margin-top: 0.5rem;
-}
-
-/*# sourceMappingURL=EditProfile.css.map */
+}/*# sourceMappingURL=EditProfile.css.map */

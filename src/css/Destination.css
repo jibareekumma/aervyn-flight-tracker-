@@ -126,7 +126,8 @@
 .destination-section .city .redirect-btn img {
   width: 1rem;
   height: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: brightness(0) saturate(100%) invert(17%) sepia(42%) saturate(7433%) hue-rotate(199deg) brightness(25%) contrast(83%);
 }
 .destination-section .city-bangkok {
@@ -218,6 +219,4 @@
 }
 .destination-section .car-volkswagon {
   background-image: url("/photos/cars/volkswagon.jpeg");
-}
-
-/*# sourceMappingURL=Destination.css.map */
+}/*# sourceMappingURL=Destination.css.map */
