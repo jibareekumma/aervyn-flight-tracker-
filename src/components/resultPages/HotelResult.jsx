@@ -18,6 +18,8 @@ import HotelDetails from "./HotelDetails"
 
 import "../../css/Result.css"
 import { useState, useEffect } from "react"
+import { apiRequest } from "../../lib/api"
+import { addDays } from "../../lib/dates"
 
 const HotelResult = function () {
 
@@ -31,8 +33,12 @@ const HotelResult = function () {
 
     const { state } = useLocation()
     const cityCode = state ? state.cityCode : 'LOS'
+    const start = state?.start || addDays(1)
+    const end = state?.end || addDays(3)
+    const guests = state?.guests || 1
+    const [error, setError] = useState('')
 
-    const today = new Date().toLocaleDateString('en-US', {
+    const today = new Date(`${start}T00:00`).toLocaleDateString('en-US', {
         weekday: 'long',
         day: 'numeric',
         month: 'long'
@@ -41,17 +47,19 @@ const HotelResult = function () {
     const navigate = useNavigate()
 
     useEffect(function () {
-        fetch("/data/hotelsData.json")
-            .then(function (res) { return res.json() })
-            .then(function (data) {
-                setAllHotels(data.hotels)
-                setLoading(false)
-            })
+        const query = new URLSearchParams({ city: cityCode, start, end, guests })
+
+        setLoading(true)
+        setError('')
+
+        apiRequest(`/api/search/hotels/?${query}`, { auth: false })
+            .then(function (data) { setAllHotels(data.results) })
             .catch(function (err) {
-                console.log('Failed to load hotels data:', err)
-                setLoading(false)
+                setAllHotels([])
+                setError(err.message)
             })
-    }, [])
+            .finally(function () { setLoading(false) })
+    }, [cityCode, start, end, guests])
 
     const matchingHotels = allHotels.filter(function (hotel) {
         return hotel.cityCode === cityCode
@@ -93,7 +101,7 @@ const HotelResult = function () {
     if (matchingHotels.length === 0) {
         return (
             <div className="result-container">
-                <p>No hotels found for this city.
+                <p>{error} No hotels found for this city.
                     Try Lagos, London, or Dubai.</p>
             </div>
         )

@@ -1,3 +1,4 @@
+
 @use "variables" as *;
 @use "mixins" as *;
 
@@ -28,14 +29,45 @@ $gutter: max(#{$sp-4}, calc((100% - #{$content-max}) / 2));
     gap: $sp-4;
 
     .user-detail-header-text {
+        min-width: 0;
+
         p { font-size: $fs-sm; color: $text-3; font-weight: $fw-medium; }
-        h6 { font-size: $fs-2xl; letter-spacing: -0.02em; @include truncate; max-width: 60vw; }
+        h6 { font-size: $fs-2xl; letter-spacing: -0.02em; @include truncate; max-width: 100%; }
     }
 
     .user-detail-header-icons {
         display: flex;
         align-items: center;
+        flex-shrink: 0;
         gap: $sp-3;
+    }
+
+    .add-booking-btn {
+        @include btn-accent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: $sp-2;
+        width: 2.75rem;
+        height: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0;
+        border-radius: 50%;
+        white-space: nowrap;
+        cursor: pointer;
+
+        &:focus-visible { outline: none; box-shadow: $ring; }
+
+        .add-booking-plus { font-size: $fs-xl; line-height: 1; }
+        .add-booking-label { display: none; }
+
+        @include md {
+            width: auto;
+            padding: 0 $sp-5;
+            border-radius: $r-md;
+
+            .add-booking-label { display: inline; }
+        }
     }
 
     .bell-icon {

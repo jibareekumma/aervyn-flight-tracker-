@@ -235,3 +235,20 @@
   font-size: 0.75rem;
   font-weight: 700;
 }/*# sourceMappingURL=Bookings.css.map */
+.cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid #C3C8E8;
+  border-radius: 14px;
+  background: transparent;
+  color: #12143A;
+  font-weight: 500;
+  cursor: pointer;
+}
+.cancel-btn:hover {
+  background: #E9EBFF;
+  border-color: #3B42E6;
+}

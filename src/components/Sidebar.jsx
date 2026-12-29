@@ -12,9 +12,46 @@ import settingsIcon from "/icons/spin-rotate.png"
 
 import "../css/Sidebar.css"
 
-// active: "dashboard" | "bookings" | "favorite" | "profile"
 const Sidebar = function ({ active }) {
     const navigate = useNavigate();
+
+    const sidebarItems = [
+        {
+            name: "dashboard",
+            icon: homeIcon,
+            alt: "home",
+            path: "/dashboard",
+            title: 'Dashboard'
+        },
+        {
+            name: "bookings",
+            icon: bookingIcon2,
+            alt: "bookings",
+            path: "/bookings",
+            title: 'Bookings'
+        },
+        {
+            name: "calendar",
+            icon: calendarIcon,
+            alt: "calendar",
+            path: null,
+            title: 'Notifications'
+        },
+        {
+            name: "favorite",
+            icon: favoriteIcon,
+            alt: "favorites",
+            path: "/favorite",
+            title: 'Favorites'
+        },
+        {
+            name: "profile",
+            icon: profileIcon,
+            alt: "profile",
+            path: "/profile",
+            title: 'Profile'
+        }
+    ]
 
     return (
         <aside className="desktop-sidebar">
@@ -23,37 +60,16 @@ const Sidebar = function ({ active }) {
             </div>
 
             <div className="sidebar-icons">
-                <div
-                    className={`sidebar-icon ${active === "dashboard" ? "active" : ""}`}
-                    onClick={() => navigate('/dashboard')}
-                >
-                    <img src={homeIcon} alt="home" />
-                </div>
-
-                <div
-                    className={`sidebar-icon ${active === "bookings" ? "active" : ""}`}
-                    onClick={() => navigate('/bookings')}
-                >
-                    <img src={bookingIcon2} alt="bookings" />
-                </div>
-
-                <div className="sidebar-icon">
-                    <img src={calendarIcon} alt="calendar" />
-                </div>
-
-                <div
-                    className={`sidebar-icon ${active === "favorite" ? "active" : ""}`}
-                    onClick={() => navigate('/favorite')}
-                >
-                    <img src={favoriteIcon} alt="favorites" />
-                </div>
-
-                <div
-                    className={`sidebar-icon ${active === "profile" ? "active" : ""}`}
-                    onClick={() => navigate('/profile')}
-                >
-                    <img src={profileIcon} alt="profile" />
-                </div>
+                {sidebarItems.map((item) => (
+                    <div
+                        key={item.name}
+                        className={`sidebar-icon ${active === item.name ? "active" : ""}`}
+                        onClick={() => item.path && navigate(item.path)}
+                        title={item.title}
+                    >
+                        <img src={item.icon} alt={item.alt} />
+                    </div>
+                ))}
             </div>
 
             <div className="sidebar-bottom">

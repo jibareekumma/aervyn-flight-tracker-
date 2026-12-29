@@ -13,6 +13,7 @@ import mealIcon from "/icons/meal_icon.png"
 
 import "../../css/HotelDetails.css"
 import { useEffect } from "react"
+import { useBooking } from "../../lib/useBooking"
 import { useFavorites } from "../../context/FavoriteContext"
 
 const HotelDetails = function ({
@@ -25,6 +26,7 @@ const HotelDetails = function ({
 }) {
 
     const { isFavorite, toggleFavorite } = useFavorites()
+    const { book } = useBooking()
     const hotelIsFavorited = selectedHotel ? isFavorite(selectedHotel, "hotel") : false
 
     useEffect(() => {
@@ -154,7 +156,7 @@ const HotelDetails = function ({
                                         <h5>{room.price}</h5>
                                         <p>/night</p>
                                     </div>
-                                    <button className='select-btn'>
+                                    <button className='select-btn' onClick={() => book(selectedHotel, room.id)}>
                                         Select</button>
                                 </div>
                             </div>
@@ -174,7 +176,7 @@ const HotelDetails = function ({
                                 loading="lazy"
                                 title="Share with friends" />
                         </div>
-                        <button className="book-btn"
+                        <button className="book-btn" onClick={() => book(selectedHotel, selectedHotel.rooms[0]?.id)}
                             title="Reserve Now">
                             <span className='price-pill'>
                                 {selectedHotel.price}<small>
@@ -280,7 +282,7 @@ const HotelDetails = function ({
                                                 <h5>{room.price}</h5>
                                                 <p>/night</p>
                                             </div>
-                                            <button className='select-btn'>Select</button>
+                                            <button className='select-btn' onClick={() => book(selectedHotel, room.id)}>Select</button>
                                         </div>
                                     </div>
                                 ))}
@@ -322,7 +324,7 @@ const HotelDetails = function ({
                                     title="Share with friends" />
                                 <p>Share Hotel</p>
                             </div>
-                            <button className="book-btn"
+                            <button className="book-btn" onClick={() => book(selectedHotel, selectedHotel.rooms[0]?.id)}
                                 title="Reserve Now">
                                 <p>Reserve Now</p>
                                 <img src={rightArrow}

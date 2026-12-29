@@ -1,7 +1,8 @@
 
 
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { apiRequest } from "../lib/api";
 
 
 
@@ -27,6 +28,30 @@ const Bookings = () => {
   const [filter, setFilter] = useState("all");
 
   const navigate = useNavigate();
+  const [bookings, setBookings] = useState([]);
+  const [message, setMessage] = useState("Loading bookings...");
+
+  useEffect(function () {
+    apiRequest("/api/bookings/")
+      .then(function (data) {
+        setBookings(data);
+        setMessage(data.length ? "" : "You have no bookings yet.");
+      })
+      .catch(function (error) { setMessage(error.message) });
+  }, []);
+
+  const cancelBooking = async function (id) {
+    if (!window.confirm("Cancel this booking?")) return;
+    try {
+      const updated = await apiRequest(`/api/bookings/${id}/cancel/`, { method: "POST" });
+      setBookings(function (items) { return items.map(item => item.id === id ? updated : item) });
+    } catch (error) {
+      window.alert(error.message);
+    }
+  };
+
+  const images = { flight: flightImage, hotel: hotelImage, car: carImage };
+  const shown = bookings.filter(item => filter === "all" || `${item.kind}s` === filter);
   return (
     <>
       <aside className="desktop-sidebar">
@@ -110,123 +135,63 @@ const Bookings = () => {
           </button>
         </div>
 
-        {/* Upcoming Section */}
         <section className="trip-section">
           <div className="section-header">
-            <h3>Upcoming Trips</h3>
-            <span className="badge">3</span>
+            <h3>Your Trips</h3>
+            <span className="badge">{shown.length}</span>
           </div>
 
-          {/* Flight Card */}
-          <div className="trip-card flight-card">
-            <div className="container">
-              <img src={flightImage}
-                alt="Image of flight" loading="lazy" />
-              <div className='trip-container'>
-                <div className="card-header">
-                  <span className="trip-type">Flight</span>
-                  <span className="price">$499</span>
-                </div>
-                <h4>Lagos → London</h4>
-                <div className="trip-meta">
-                  <span>Mon, Jun 22 - 1 Passenger</span>
-                </div>
-                <div className="route-details">
-                  <div className="airport">
-                    <span className="code">LOS</span>
-                    <span className="time">08:30</span>
-                    <span className="city">Lagos</span>
+          {message && <p>{message}</p>}
+
+          {shown.map(function (item) {
+            const info = item.details;
+            const isFlight = item.kind === "flight";
+            return (
+              <div className={`trip-card ${isFlight ? "flight-card" : "hotel-card"}`} key={item.id}>
+                <div className="container">
+                  <img src={info.image || images[item.kind]} alt={item.kind} loading="lazy" />
+                  <div className="trip-container">
+                    <div className="card-header">
+                      <span className="trip-type">{item.kind}</span>
+                      <span className="price">${Number(item.total)}</span>
+                    </div>
+                    <h4>{isFlight ? `${info.originCity} → ${info.destinationCity}` : info.name}</h4>
+                    <div className="trip-meta">
+                      <span>{item.start_date}{item.end_date ? ` to ${item.end_date}` : ""} - {item.guests} {isFlight ? "Passenger" : "Guest"}</span>
+                    </div>
+                    {isFlight ? (
+                      <div className="route-details">
+                        <div className="airport">
+                          <span className="code">{info.originAirportCode}</span>
+                          <span className="time">{info.departureTime}</span>
+                          <span className="city">{info.originCity}</span>
+                        </div>
+                        <div className="route-line">
+                          <span className="stops">Nonstop</span>
+                        </div>
+                        <div className="airport">
+                          <span className="code">{info.destinationAirportCode}</span>
+                          <span className="time">{info.arrivalTime}</span>
+                          <span className="city">{info.destinationCity}</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="card-info-container">
+                        <img src={locationIcon} alt="Location Icon" loading="lazy" id="card-info-icon" />
+                        <p>{info.address || info.pickupLocation}</p>
+                      </div>
+                    )}
                   </div>
-                  <div className="route-line">
-                    <span className="stops">1 Stop (IST)</span>
-                  </div>
-                  <div className="airport">
-                    <span className="code">LHR</span>
-                    <span className="time">20:10</span>
-                    <span className="city">London</span>
-                  </div>
                 </div>
-
-              </div>
-
-            </div>
-            <div className="card-footer">
-              <span className="ref">
-                Booking Ref AVN12345</span>
-              <span className="class">Economy</span>
-            </div>
-          </div>
-
-
-          {/* Hotel Card */}
-          <div className="trip-card hotel-card">
-            <div className="container">
-              <img src={hotelImage}
-                alt="Image of flight" loading="lazy" />
-              <div className='trip-container'>
-                <div className="card-header">
-                  <span className="trip-type">Hotel</span>
-                  <span className="price">$540</span>
-                </div>
-                <h4>Claridge(Mayfair)</h4>
-                <div className="trip-meta">
-                  <span>Jun 22 - Jun 25 - 2 Guest</span>
-                </div>
-                <div className="card-info-container">
-                  <img src={locationIcon}
-                    alt="Location Icon" loading="lazy"
-                    id="card-info-icon" />
-                  <p>MayFair, London</p>
+                <div className="card-footer">
+                  <span className="ref">{item.reference}</span>
+                  <span className="class">{item.status === "cancelled" ? "Cancelled" : info.cabinClass || info.selectedRoom?.name || info.type}</span>
+                  {item.status !== "cancelled" && <button className="cancel-btn" onClick={() => cancelBooking(item.id)}>Cancel</button>}
                 </div>
               </div>
-
-            </div>
-            <div className="card-footer">
-              <span className="ref">
-                AVN67890</span>
-              <span className="class">Deluxe Room</span>
-            </div>
-          </div>
-
-
-
-          {/* Car Card */}
-          <div className="trip-card hotel-card">
-            <div className="container">
-              <img src={carImage}
-                alt="Image of flight" loading="lazy" />
-              <div className='trip-container'>
-                <div className="card-header">
-                  <span className="trip-type">Car</span>
-                  <span className="price">$165</span>
-                </div>
-                <h4>Tesla Model 3</h4>
-                <div className="trip-meta">
-                  <span>Jun 22 - Jun 25</span>
-                </div>
-                <div className="card-info-container">
-                  <img src={locationIcon}
-                    alt="Location Icon" loading="lazy"
-                    id="card-info-icon" />
-                  <p>London Heathrow (LHR)</p>
-                </div>
-              </div>
-
-            </div>
-            <div className="card-footer">
-              <span className="ref">
-                5 Seats</span>
-              <span className="class">Luxury Car</span>
-            </div>
-          </div>
-
-
-
-
+            );
+          })}
         </section>
-
-        {/* Past Trips Section */}
-
 
         <nav>
                     <div className = 'nav-container'>

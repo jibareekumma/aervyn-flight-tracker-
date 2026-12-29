@@ -23,6 +23,8 @@ import FlightDetails from "./FlightDetails"
 
 import { useNavigate } from "react-router-dom"
 import { useState, useEffect } from "react"
+import { apiRequest } from "../../lib/api"
+import { addDays } from "../../lib/dates"
 
 import { useLocation } from "react-router-dom"
 
@@ -41,34 +43,41 @@ const FlightResult = function () {
     const { state } = useLocation()
     const fromCode = state ? state.fromCode : 'LOS'
     const toCode = state ? state.toCode : 'LHR'
+    const depart = state?.depart || addDays(1)
+    const returnDate = state?.returnDate || ''
+    const passengers = state?.passengers || 1
+    const cabin = state?.cabin || 'Economy'
+    const [error, setError] = useState('')
 
     const navigate = useNavigate()
 
     useEffect(function () {
-        fetch("/data/flightsData.json")
-            .then(function (res) { return res.json() })
-            .then(function (data) {
-                setAllFlights(data.flights)
-                setLoading(false)
-            })
+        const query = new URLSearchParams({ origin: fromCode, destination: toCode, depart, passengers, cabin, ...(returnDate && { return_date: returnDate }) })
+
+        setLoading(true)
+        setError('')
+
+        apiRequest(`/api/search/flights/?${query}`, { auth: false })
+            .then(function (data) { setAllFlights(data.results) })
             .catch(function (err) {
-                console.log('Failed to load flights data:', err)
-                setLoading(false)
+                setAllFlights([])
+                setError(err.message)
             })
-    }, [])
+            .finally(function () { setLoading(false) })
+    }, [fromCode, toCode, depart, returnDate, passengers, cabin])
 
     const matchingFlights = allFlights.filter(function (flight) {
         return flight.originAirportCode === fromCode &&
             flight.destinationAirportCode === toCode
     })
 
-    const today = new Date().toLocaleDateString('en-US', {
+    const today = new Date(`${depart}T00:00`).toLocaleDateString('en-US', {
         weekday: 'long',
         day: 'numeric',
         month: 'long'
     })
 
-    const today2 = new Date().toLocaleDateString('en-US', {
+    const today2 = new Date(`${depart}T00:00`).toLocaleDateString('en-US', {
         day: 'numeric',
         month: 'long'
     })
@@ -137,7 +146,7 @@ const FlightResult = function () {
     if (matchingFlights.length === 0) {
         return (
             <div className="result-container">
-                <p>No flights found for this route.
+                <p>{error} No flights found for this route.
                     Try Lagos → London, Dubai, or New York.</p>
             </div>
         )
@@ -206,9 +215,9 @@ const FlightResult = function () {
                             <div className="dates">
                                 <p>{today}</p>
                                 <span>.</span>
-                                <p>1 Adult</p>
+                                <p>{passengers} {passengers > 1 ? 'Adults' : 'Adult'}</p>
                                 <span>.</span>
-                                <p>Economy</p>
+                                <p>{cabin}</p>
                             </div>
 
                         </div>
@@ -269,6 +278,9 @@ const FlightResult = function () {
                             <div className="airline-name">
                                 {renderAirlineLogo(flight.airlineCode, flight.airlineName)}
                                 <p>{flight.airlineName}</p>
+                                {flight.returnFlight && (
+                                    <p>Return {flight.returnFlight.departureDate}, {flight.returnFlight.departureTime}</p>
+                                )}
                             </div>
                             <div className="time-details">
                                 <div className='one'>

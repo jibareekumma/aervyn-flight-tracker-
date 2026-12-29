@@ -14,6 +14,8 @@ import settingsIcon from "/icons/spin-rotate.png"
 
 import { useNavigate, useLocation } from "react-router-dom"
 import { useState, useEffect } from "react"
+import { apiRequest } from "../../lib/api"
+import { addDays } from "../../lib/dates"
 import CarDetails from "./CarDetails"
 
 import "../../css/Result.css"
@@ -30,8 +32,12 @@ const CarResult = function () {
 
     const { state } = useLocation()
     const cityCode = state ? state.cityCode : 'LOS'
+    const start = state?.start || addDays(1)
+    const end = state?.end || addDays(3)
+    const carType = state?.carType || 'All Cars'
+    const [error, setError] = useState('')
 
-    const today = new Date().toLocaleDateString('en-US', {
+    const today = new Date(`${start}T00:00`).toLocaleDateString('en-US', {
         weekday: 'long',
         day: 'numeric',
         month: 'long'
@@ -40,20 +46,24 @@ const CarResult = function () {
     const navigate = useNavigate()
 
     useEffect(function () {
-        fetch("/data/carsData.json")
-            .then(function (res) { return res.json() })
-            .then(function (data) {
-                setAllCars(data.cars)
-                setLoading(false)
-            })
+        const query = new URLSearchParams({ city: cityCode, start, end })
+
+        setLoading(true)
+        setError('')
+
+        apiRequest(`/api/search/cars/?${query}`, { auth: false })
+            .then(function (data) { setAllCars(data.results) })
             .catch(function (err) {
-                console.log('Failed to load cars data:', err)
-                setLoading(false)
+                setAllCars([])
+                setError(err.message)
             })
-    }, [])
+            .finally(function () { setLoading(false) })
+    }, [cityCode, start, end])
 
     const matchingCars = allCars.filter(function (car) {
-        return car.cityCode === cityCode
+        const matchesType = carType === 'All Cars' ||
+            (carType === 'Economy' ? ['Hatchback', 'Sedan'].includes(car.type) : car.type.includes(carType))
+        return car.cityCode === cityCode && matchesType
     })
 
     const handleImageError = function (imagePath) {
@@ -92,7 +102,7 @@ const CarResult = function () {
     if (matchingCars.length === 0) {
         return (
             <div className="result-container">
-                <p>No cars found for this city.
+                <p>{error} No cars found for this city.
                     Try Lagos, London, or Dubai.</p>
             </div>
         )

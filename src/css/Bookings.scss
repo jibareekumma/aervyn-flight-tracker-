@@ -82,3 +82,5 @@
         .class { @include pill($surface-2, $text-2); }
     }
 }
+
+.cancel-btn { @include btn-ghost; }

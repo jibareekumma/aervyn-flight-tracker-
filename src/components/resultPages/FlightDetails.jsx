@@ -9,6 +9,7 @@ import rightArrow from "/icons/right_arr.png"
 
 import "../../css/FlightDetail.css"
 import { useEffect } from "react"
+import { useBooking } from "../../lib/useBooking"
 import { useFavorites } from "../../context/FavoriteContext"
 
 const FlightDetails = function ({
@@ -23,6 +24,7 @@ const FlightDetails = function ({
 }) {
 
     const { isFavorite, toggleFavorite } = useFavorites()
+    const { book } = useBooking()
     const flightIsFavorited = selectedFlight ? isFavorite(selectedFlight, "flight") : false
 
     useEffect(() => {
@@ -66,6 +68,11 @@ const FlightDetails = function ({
             />
         )
     }
+
+    const back = selectedFlight?.returnFlight
+    const returnText = back
+        ? `Return: ${back.departureDate}, ${back.originAirportCode} ${back.departureTime} → ${back.destinationAirportCode} ${back.arrivalTime} (${back.duration})`
+        : ""
 
     return <>
 
@@ -117,6 +124,8 @@ const FlightDetails = function ({
                         </div>
                     </div>
 
+                    {returnText && <p className='weight-p'>{returnText}</p>}
+
                     <div className="flightTimeline">
                         <div className="flightTimeline__route">
                             <div className="flightTimeline__airport flightTimeline__airport--left">
@@ -166,7 +175,7 @@ const FlightDetails = function ({
                                     <p>{selectedFlight.originCity} | {selectedFlight.originAirport}</p>
                                     <span>{selectedFlight.departureDate} • {selectedFlight.departureTime}</span>
                                 </div>
-                                <button className="flightDetailsCard__action">Book</button>
+                                <button className="flightDetailsCard__action" onClick={() => book(selectedFlight)}>Book</button>
                             </div>
 
                             <div className="flightDetailsCard__row">
@@ -208,7 +217,7 @@ const FlightDetails = function ({
                                 </div>
                                 <div className="cta">
                                     <p>{formatPrice(selectedFlight.priceUSD)}</p>
-                                    <button>Book</button>
+                                    <button onClick={() => book(selectedFlight)}>Book</button>
                                 </div>
                             </div>
                         </div>
@@ -225,7 +234,7 @@ const FlightDetails = function ({
                             <img src={shareIcon} alt="Share Icon"
                                 loading="lazy" title="Share with friends" />
                         </div>
-                        <button className="book-btn"
+                        <button className="book-btn" onClick={() => book(selectedFlight)}
                             title="Book Now">
                             <p>Book Now</p>
                             <img src={rightArrow} alt="Right Arrow" loading="lazy" />
@@ -345,6 +354,7 @@ const FlightDetails = function ({
                                         <span>{selectedFlight.arrivalTime}</span>
                                     </div>
                                     <p className='leg-terminal'>{selectedFlight.aircraft}</p>
+                                    {returnText && <p className='leg-terminal'>{returnText}</p>}
                                 </div>
                             </div>
                         </div>
@@ -376,7 +386,7 @@ const FlightDetails = function ({
                                     </div>
                                     <div className='vendor-right'>
                                         <p>{formatPrice(selectedFlight.priceUSD)}</p>
-                                        <button>Book</button>
+                                        <button onClick={() => book(selectedFlight)}>Book</button>
                                     </div>
                                 </div>
 
@@ -402,7 +412,7 @@ const FlightDetails = function ({
                                     title="Share with friends" />
                                 <p>Share Flight</p>
                             </div>
-                            <button className="book-btn"
+                            <button className="book-btn" onClick={() => book(selectedFlight)}
                                 title="Book Now">
                                 <p>Book Now</p>
                                 <img src={rightArrow}

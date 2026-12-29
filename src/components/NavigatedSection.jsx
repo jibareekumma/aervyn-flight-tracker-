@@ -9,6 +9,7 @@ import selectArrow from "/icons/select arrow.png"
 import locationIcon from "/icons/location.png"
 import gpsIcon from "/icons/gps.png"
 import { useState } from "react"
+import { addDays } from "../lib/dates"
 
 import { useNavigate } from "react-router-dom"
 
@@ -21,6 +22,19 @@ const NavigatedSection = function( {activeTabs} ){
     const [toValue, setToValue] = useState("LHR");
     const [hotelCityCode, setHotelCityCode] = useState("LOS");
 
+    const [depart, setDepart] = useState(addDays(1))
+    const [returnDate, setReturnDate] = useState("")
+    const [tripType, setTripType] = useState("One-Way")
+    const [checkIn, setCheckIn] = useState(addDays(1))
+    const [checkOut, setCheckOut] = useState(addDays(3))
+    const [guests, setGuests] = useState("")
+    const [pickup, setPickup] = useState(addDays(1))
+    const [dropoff, setDropoff] = useState(addDays(3))
+
+    const [passengers, setPassengers] = useState(1)
+    const [cabin, setCabin] = useState("Economy")
+    const [carType, setCarType] = useState("All Cars")
+
     const handleSwap = function(){
         const tempFrom = fromValue
 
@@ -29,17 +43,17 @@ const NavigatedSection = function( {activeTabs} ){
     }
 
     const handleSearch = function(){
-        navigate('/flightResult', { state: { fromCode: fromValue, toCode: toValue } })
+        navigate('/flightResult', { state: { fromCode: fromValue, toCode: toValue, depart, returnDate: tripType === "Round-Trip" ? returnDate : "", passengers, cabin } })
     }
 
     const handleHotelSearch = function(){
-        navigate('/hotelResult', { state: { cityCode: hotelCityCode } })
+        navigate('/hotelResult', { state: { cityCode: hotelCityCode, start: checkIn, end: checkOut, guests: parseInt(guests) || 1 } })
     }
 
     const [carCityCode, setCarCityCode] = useState("LOS");
 
     const handleCarSearch = function(){
-        navigate('/carResult', { state: { cityCode: carCityCode } })
+        navigate('/carResult', { state: { cityCode: carCityCode, start: pickup, end: dropoff, carType } })
     }
 
     return <>
@@ -330,11 +344,11 @@ const NavigatedSection = function( {activeTabs} ){
             <div className="date-options item-option">
                 <div className="depart-date select-item item1">
                     <p>Depart</p>
-                    <input type="date" />
+                    <input type="date" value={depart} min={addDays(0)} onChange={(e) => setDepart(e.target.value)} />
                 </div>
                 <div className="return-date select-item item2">
                     <p>Return</p>
-                    <input type="date" />
+                    <input type="date" value={returnDate} min={depart} onChange={(e) => { setReturnDate(e.target.value); setTripType("Round-Trip") }} />
                 </div>
             </div>
 
@@ -343,7 +357,7 @@ const NavigatedSection = function( {activeTabs} ){
                     <p>Trip Type</p>
                     <div className="input-item" style={{ position: "relative", 
                       display: "inline-block" }}>
-                        <select name="trip-type" className="select-item" id="trip-type"
+                        <select name="trip-type" value={tripType} onChange={(e) => setTripType(e.target.value)} className="select-item" id="trip-type"
                             style={{ appearance: "none", 
                             WebkitAppearance: "none" }}>
                             <option value="One-Way">One-Way</option>
@@ -365,7 +379,7 @@ const NavigatedSection = function( {activeTabs} ){
                     <p>Class</p>
                     <div style={{ position: "relative", display: "flex" }}
                      className="input-item">
-                        <select name="trip-class" 
+                        <select name="trip-class" value={cabin} onChange={(e) => setCabin(e.target.value)} 
                         className="select-item" id="trip-class"
                             style={{ appearance: "none", 
                             WebkitAppearance: "none" }}>
@@ -383,6 +397,17 @@ const NavigatedSection = function( {activeTabs} ){
                               width: "20px", height: "20px" }}
                         />
                     </div>
+                </div>
+            </div>
+
+            <div className="date-options item-option">
+                <div className="select-item item1">
+                    <p>Passengers</p>
+                    <select value={passengers} onChange={(e) => setPassengers(Number(e.target.value))}>
+                        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((count) => (
+                            <option key={count} value={count}>{count}</option>
+                        ))}
+                    </select>
                 </div>
             </div>
 
@@ -460,11 +485,11 @@ const NavigatedSection = function( {activeTabs} ){
         <div className="date-options item-option">
             <div className="check-in-date select-item item1">
                 <p>Check-in</p>
-                <input type="date" />
+                <input type="date" value={checkIn} min={addDays(0)} onChange={(e) => setCheckIn(e.target.value)} />
             </div>
             <div className="checkout-date select-item item2">
                 <p>Check-out</p>
-                <input type="date" />
+                <input type="date" value={checkOut} min={checkIn} onChange={(e) => setCheckOut(e.target.value)} />
             </div>
         </div>
 
@@ -473,7 +498,7 @@ const NavigatedSection = function( {activeTabs} ){
                 <p>Guests</p>
                 <div className="input-item" style={{ position: "relative", 
                     display: "inline-block" }}>
-                    <input type="text" placeholder="2 Guests, 1 Room" 
+                    <input type="text" placeholder="2 Guests, 1 Room" value={guests} onChange={(e) => setGuests(e.target.value)} 
                     style={{ background: "transparent", border: "none", 
                     fontSize: "1.5rem", width: "100%" }} />
                 </div>
@@ -572,11 +597,11 @@ const NavigatedSection = function( {activeTabs} ){
         <div className="date-options item-option">
             <div className="pick-up-date select-item item1">
                 <p>Pick-up Date</p>
-                <input type="date" />
+                <input type="date" value={pickup} min={addDays(0)} onChange={(e) => setPickup(e.target.value)} />
             </div>
             <div className="car-return-date select-item item2">
                 <p>Return Date</p>
-                <input type="date" />
+                <input type="date" value={dropoff} min={pickup} onChange={(e) => setDropoff(e.target.value)} />
             </div>
         </div>
 
@@ -585,7 +610,7 @@ const NavigatedSection = function( {activeTabs} ){
                 <p>Car Type</p>
                 <div className="input-item" style={{ position: "relative", 
                     display: "inline-block" }}>
-                    <select name="car-type" id="car-type"
+                    <select name="car-type" id="car-type" value={carType} onChange={(e) => setCarType(e.target.value)}
                         style={{ appearance: "none", 
                         WebkitAppearance: "none" }}>
                         <option value="All Cars">All Cars</option>

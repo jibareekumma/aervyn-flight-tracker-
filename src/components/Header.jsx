@@ -1,7 +1,5 @@
 
 
-
-
 import "../css/Header.css"
 import bellIcon from "/icons/bell_icon.png"
 import { useProfile } from "../context/ProfileContext"
@@ -21,6 +19,13 @@ const Header = function({ activeTabs, setActiveTabs } ){
     })
 
     const navigate = useNavigate();
+
+    const handleAddBooking = function () {
+        const section = document.getElementById("navigated-section")
+        section?.scrollIntoView({ behavior: "smooth", block: "center" })
+        section?.querySelector("select, input")?.focus({ preventScroll: true })
+    }
+
     return <>
         
         
@@ -30,6 +35,14 @@ const Header = function({ activeTabs, setActiveTabs } ){
             <h6>{userName}</h6>
         </div>
         <div className="user-detail-header-icons">
+
+            <button type="button"
+            className="add-booking-btn"
+            onClick={handleAddBooking}
+            aria-label="Add booking">
+                <span className="add-booking-plus" aria-hidden="true">+</span>
+                <span className="add-booking-label">Add booking</span>
+            </button>
             
             <div className="bell-icon">
                 <img src={bellIcon} alt="bell icon" loading="lazy" />

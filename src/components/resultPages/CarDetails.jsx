@@ -6,6 +6,7 @@ import rightArrow from "/icons/right_arr.png"
 
 import "../../css/CarDetail.css"
 import { useEffect } from "react"
+import { useBooking } from "../../lib/useBooking"
 import { useFavorites } from "../../context/FavoriteContext"
 
 const CarDetails = function ({
@@ -19,6 +20,7 @@ const CarDetails = function ({
 
     const displayCar = selectedCar;
     const { isFavorite, toggleFavorite } = useFavorites()
+    const { book } = useBooking()
     const carIsFavorited = displayCar ? isFavorite(displayCar, "car") : false
 
     useEffect(() => {
@@ -152,7 +154,7 @@ const CarDetails = function ({
                                 loading="lazy" 
                                 title="Share with friends" />
                         </div>
-                        <button className="car-book-btn"
+                        <button className="car-book-btn" onClick={() => book(displayCar)}
                             title="Rent Now">
                             <span className='car-price-pill'>
                                 ${displayCar.price}<small>
@@ -310,7 +312,7 @@ const CarDetails = function ({
                                     title="Share with friends" />
                                 <p>Share Car</p>
                             </div>
-                            <button className="car-book-btn"
+                            <button className="car-book-btn" onClick={() => book(displayCar)}
                                 title="Rent Now">
                                 <p>Rent Now</p>
                                 <img src={rightArrow}
